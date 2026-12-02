@@ -1069,9 +1069,31 @@
         padding: 0 12px !important;
         height: 56px !important;
       }
+      .alu-topbar-right {
+        gap: 8px !important;
+        flex-shrink: 0;
+      }
+      .alu-support-btn {
+        width: 42px !important;
+        height: 42px !important;
+        min-width: 42px !important;
+        padding: 0 !important;
+        justify-content: center !important;
+        gap: 0 !important;
+        flex: 0 0 42px !important;
+      }
+      .alu-support-btn span:not(.material-symbols-outlined) {
+        display: none !important;
+      }
+      .alu-support-btn .material-symbols-outlined {
+        font-size: 22px !important;
+      }
       .alu-upgrade-btn {
         padding: 10px 16px !important;
         font-size: 0.88rem !important;
+        flex: 0 0 auto !important;
+        flex-shrink: 0 !important;
+        white-space: nowrap !important;
       }
       .alu-composer-wrap {
         padding: 8px 10px 10px 10px !important;
@@ -1094,8 +1116,10 @@
     }
     @media screen and (max-width: 480px) {
       .alu-upgrade-btn {
-        padding: 9px 14px !important;
+        padding: 9px 12px !important;
         font-size: 0.84rem !important;
+        flex: 0 0 auto !important;
+        white-space: nowrap !important;
       }
       .alu-msg-user .alu-msg-body {
         max-width: min(90%, 280px);
