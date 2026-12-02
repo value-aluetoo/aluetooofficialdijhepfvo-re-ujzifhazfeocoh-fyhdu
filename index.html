@@ -539,6 +539,28 @@
       align-items: center;
       gap: 8px;
     }
+    .alu-topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .alu-support-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.18);
+      background: rgba(255,255,255,.07);
+      color: #f4f6fb;
+      font-weight: 500;
+      font-size: 0.9rem;
+      transition: transform 180ms ease, background 180ms ease;
+    }
+    .alu-support-btn:hover {
+      transform: translateY(-1px);
+      background: rgba(255,255,255,.13);
+    }
     .alu-upgrade-btn {
       display: flex;
       align-items: center;
@@ -1195,6 +1217,10 @@
           </button>
         </div>
         <div class="alu-topbar-right">
+          <button class="alu-support-btn" id="support-atlas-btn" type="button" aria-label="Soutenir Atlas">
+            <span class="material-symbols-outlined" style="font-size: 18px;">volunteer_activism</span>
+            <span>Soutenir Atlas</span>
+          </button>
           <button class="alu-upgrade-btn" id="upgrade-btn">
             <span class="material-symbols-outlined" style="font-size: 18px;">auto_awesome</span>
             <span id="txt-upgrade">Passez à une formule supérieure</span>
@@ -2257,6 +2283,16 @@
         document.querySelectorAll(".alu-history-item-container").forEach(item => {
           item.style.display = item.innerText.toLowerCase().includes(query) ? "flex" : "none";
         });
+      });
+
+      const supportAtlasBtn = document.getElementById("support-atlas-btn");
+      supportAtlasBtn.addEventListener("click", () => {
+        showAluetooPopup(
+          "Soutenir Atlas",
+          "Merci pour ton intérêt et ton soutien ! Les dons ne sont pas encore disponibles. Aucun paiement ne sera demandé depuis cette fenêtre.",
+          [{ label: "Fermer", value: "close", primary: true }],
+          "#8b9cff"
+        );
       });
 
       const upgradeBtn = document.getElementById("upgrade-btn");
