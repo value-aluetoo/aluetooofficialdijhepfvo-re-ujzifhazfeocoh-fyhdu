@@ -1942,7 +1942,10 @@
         buttons.forEach(item=>{
           const b=document.createElement("button");b.type="button";b.textContent=item.label;
           b.style.cssText="width:100%;padding:12px 16px;border:1px solid #46546a;border-radius:13px;background:"+(item.primary?accent:"#2b3545")+";color:"+(item.primary?"#101522":"#e8edf5")+";font-weight:600;cursor:pointer;";
-          b.addEventListener("click",()=>finish(item.value));actions.appendChild(b);
+          b.addEventListener("click",()=>{
+            if (item.openUrl) window.open(item.openUrl, "_blank", "noopener,noreferrer");
+            finish(item.value);
+          });actions.appendChild(b);
         });
         panel.append(close,title,body,actions);overlay.appendChild(panel);document.body.appendChild(overlay);
       });
@@ -2312,9 +2315,12 @@
       const supportAtlasBtn = document.getElementById("support-atlas-btn");
       supportAtlasBtn.addEventListener("click", () => {
         showAluetooPopup(
-          "Soutenir Atlas",
-          "Merci pour ton intérêt et ton soutien ! Les dons ne sont pas encore disponibles. Aucun paiement ne sera demandé depuis cette fenêtre.",
-          [{ label: "Fermer", value: "close", primary: true }],
+          "Ouvrir la page de soutien ?",
+          "Tu vas être redirigé vers le site de soutien d’Atlas :\nhttps://value-atlas.github.io/donate",
+          [
+            { label: "Annuler", value: "cancel" },
+            { label: "OK", value: "open", primary: true, openUrl: "https://value-atlas.github.io/donate" }
+          ],
           "#8b9cff"
         );
       });
