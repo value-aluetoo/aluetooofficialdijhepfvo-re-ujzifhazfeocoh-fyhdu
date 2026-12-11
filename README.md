@@ -32,3 +32,15 @@ Cette branche met en place Vite + React et conserve temporairement l'ancienne in
 - Le code exécuté dans le navigateur reste inspectable, même minifié.
 
 Le build produit le dossier `dist/`.
+
+## Migration status
+
+The Vite + React shell is in place. The existing Aluetoo interface is currently
+kept in `public/legacy/` and loaded through a compatibility iframe so its
+existing authentication and chat flows are not silently broken during the
+migration. Its CSS and JavaScript are separated into `legacy.css` and
+`legacy.js`.
+
+This is an intermediate migration state, not a completed React rewrite.
+The legacy UI still needs to be progressively replaced with React components.
+A GitHub Actions workflow builds the Vite project on pushes to this branch.
