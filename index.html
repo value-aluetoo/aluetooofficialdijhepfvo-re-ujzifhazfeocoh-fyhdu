@@ -889,7 +889,7 @@
       padding: 0 12px 12px 12px !important;
       padding-bottom: calc(12px + var(--safe-bottom)) !important;
       pointer-events: none !important;
-      transition: transform 0.25s ease !important;
+      transition: transform 0.18s ease-out !important;
       will-change: transform;
     }
     .alu-composer {
@@ -2961,20 +2961,26 @@
        le reste de l'interface ne bouge pas. */
     (() => {
       const wrap = () => document.querySelector(".alu-composer-wrap");
+      let derniereHauteur = -1;
       const appliquer = (hauteurClavier) => {
         const el = wrap();
         if (!el) return;
         const h = Math.max(0, Math.round(hauteurClavier || 0));
-        el.style.transform = h > 80 ? `translateY(-${h}px)` : "";
+        const cible = h > 80 ? h : 0;
+        if (Math.abs(cible - derniereHauteur) < 3) return;
+        derniereHauteur = cible;
+        el.style.transform = cible ? `translateY(-${cible}px)` : "";
       };
-      const depuisViewport = () => {
-        if (!window.visualViewport) return;
-        const vv = window.visualViewport;
-        appliquer(window.innerHeight - vv.height - vv.offsetTop);
-      };
-      if (window.visualViewport) {
+      /* Une seule source de mesure, sinon les deux se battent et
+         la composer clignote : dans l'iframe, c'est la page
+         principale qui envoie la hauteur ; en direct, on mesure ici. */
+      const dansIframe = window.parent !== window;
+      if (!dansIframe && window.visualViewport) {
+        const depuisViewport = () => {
+          const vv = window.visualViewport;
+          appliquer(window.innerHeight - vv.height - vv.offsetTop);
+        };
         window.visualViewport.addEventListener("resize", depuisViewport);
-        window.visualViewport.addEventListener("scroll", depuisViewport);
       }
       /* Depuis la page principale (iframe) : elle mesure le clavier
          et nous envoie juste sa hauteur. */
