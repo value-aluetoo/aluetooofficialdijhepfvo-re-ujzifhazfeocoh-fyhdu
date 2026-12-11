@@ -1187,7 +1187,7 @@
     <aside class="alu-sidebar" id="alu-sidebar">
       <div class="alu-sidebar-top">
         <div class="alu-brand">
-          <div class="alu-brand-icon"><img src="./aluetoo.ico?v=4" alt="Aluetoo" style="width:32px;height:32px;border-radius:999px;object-fit:cover;"></div>
+          <div class="alu-brand-icon"><img src="./aluetoo.ico?v=4" alt="Aluetoo" style="width:36px;height:36px;object-fit:contain;"></div>
           <span class="alu-brand-name">Aluetoo</span>
         </div>
       </div>
@@ -1218,7 +1218,7 @@
       </div>
       <div class="alu-user-block">
         <div class="alu-user-row">
-          <div class="alu-avatar" id="user-avatar"><img src="./aluetoo.ico?v=4" alt="Aluetoo" style="width:100%;height:100%;object-fit:cover;border-radius:999px;"></div>
+          <div class="alu-avatar" id="user-avatar"><img src="./aluetoo.ico?v=4" alt="Aluetoo" style="width:100%;height:100%;object-fit:contain;padding:4px;box-sizing:border-box;"></div>
           <div class="alu-user-info">
             <p class="alu-user-name" id="user-display-name">LEO</p>
           </div>
@@ -2182,7 +2182,7 @@
       if (currentUser.picture) {
         avatarEl.innerHTML = `<img src="${currentUser.picture}" alt="Avatar" style="width:100%;height:100%;object-fit:cover;border-radius:999px;">`;
       } else {
-        avatarEl.innerHTML = `<img src="./aluetoo.ico?v=4" alt="Aluetoo" style="width:100%;height:100%;object-fit:cover;border-radius:999px;">`;
+        avatarEl.innerHTML = `<img src="./aluetoo.ico?v=4" alt="Aluetoo" style="width:100%;height:100%;object-fit:contain;padding:4px;box-sizing:border-box;">`;
       }
 
       applyLanguage(currentLang);
@@ -2690,7 +2690,7 @@
       wrapper.className = `alu-msg alu-msg-${sender}`;
       if (sender === "assistant") {
         wrapper.innerHTML = `
-          <div class="alu-msg-avatar"><img src="./aluetoo.ico?v=4" alt="Aluetoo" style="width:100%;height:100%;border-radius:999px;object-fit:cover;"></div>
+          <div class="alu-msg-avatar"><img src="./aluetoo.ico?v=4" alt="Aluetoo" style="width:100%;height:100%;object-fit:contain;padding:4px;box-sizing:border-box;"></div>
           <div class="alu-msg-body">
             <div class="alu-msg-content">${text}</div>
           </div>`;
