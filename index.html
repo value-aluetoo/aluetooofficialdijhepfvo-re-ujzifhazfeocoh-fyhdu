@@ -889,6 +889,8 @@
       padding: 0 12px 12px 12px !important;
       padding-bottom: calc(12px + var(--safe-bottom)) !important;
       pointer-events: none !important;
+      transition: transform 0.25s ease !important;
+      will-change: transform;
     }
     .alu-composer {
       pointer-events: auto !important;
@@ -2954,6 +2956,34 @@
         listContainer.appendChild(message);
       }
     }
+
+    /* Clavier mobile : seule la composer se lève au-dessus du clavier,
+       le reste de l'interface ne bouge pas. */
+    (() => {
+      const wrap = () => document.querySelector(".alu-composer-wrap");
+      const appliquer = (hauteurClavier) => {
+        const el = wrap();
+        if (!el) return;
+        const h = Math.max(0, Math.round(hauteurClavier || 0));
+        el.style.transform = h > 80 ? `translateY(-${h}px)` : "";
+      };
+      const depuisViewport = () => {
+        if (!window.visualViewport) return;
+        const vv = window.visualViewport;
+        appliquer(window.innerHeight - vv.height - vv.offsetTop);
+      };
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener("resize", depuisViewport);
+        window.visualViewport.addEventListener("scroll", depuisViewport);
+      }
+      /* Depuis la page principale (iframe) : elle mesure le clavier
+         et nous envoie juste sa hauteur. */
+      window.addEventListener("message", (event) => {
+        if (event.data && event.data.type === "aluetoo-clavier") {
+          appliquer(event.data.hauteur);
+        }
+      });
+    })();
 
     document.addEventListener("DOMContentLoaded", () => {
       setupAuth();
