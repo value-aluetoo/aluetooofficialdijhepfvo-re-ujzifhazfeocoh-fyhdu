@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Aluetoo AI — Mobile</title>
+  <link rel="icon" href="./aluetoo.ico?v=3" type="image/x-icon">
+  <link rel="icon" type="image/png" sizes="32x32" href="./aluetoo.png?v=3">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=3">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script>
+    tailwind.config = {
+      corePlugins: { preflight: true }
+    }
+  </script>
+  <link rel="stylesheet" href="./legacy.css">
+</head>
+<body class="bg-[#131314] text-[#e3e3e3]">
+  <!-- AUTH -->
+  <div id="auth-screen" class="fixed inset-0 bg-[#131314] z-50 flex items-center justify-center p-4">
+    <div class="auth-lang-bar">
+      <button class="auth-lang-btn active" data-lang="fr">FR</button><button class="auth-lang-btn" data-lang="pl">PL</button>
+      <button class="auth-lang-btn" data-lang="en">EN</button><button class="auth-lang-btn" data-lang="nl">NL</button>
+      <button class="auth-lang-btn" data-lang="de">DE</button><button class="auth-lang-btn" data-lang="es">ES</button><button class="auth-lang-btn" data-lang="it">IT</button>
+    </div>
+    <div class="bg-[#1e1f20] border border-[#303133] p-8 rounded-2xl w-full max-w-md shadow-2xl">
+      <div class="flex items-center gap-2 mb-6 justify-center">
+        <span class="text-2xl font-semibold" style="color: var(--accent);">✦</span>
+        <h2 class="text-2xl font-medium tracking-tight" id="auth-title">Connexion à Aluetoo</h2>
+      </div>
+      <form id="auth-form" class="space-y-4">
+        <div id="firstname-field" class="hidden">
+          <label class="block text-xs text-[#9aa0a6] mb-1 font-medium" id="label-firstname">Prénom</label>
+          <input type="text" id="auth-firstname" class="w-full bg-[#131314] border border-[#303133] rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-[var(--accent)]" placeholder="Votre prénom">
+        </div>
+        <div>
+          <label class="block text-xs text-[#9aa0a6] mb-1 font-medium" id="label-email">Adresse e-mail</label>
+          <input type="email" id="auth-email" required class="w-full bg-[#131314] border border-[#303133] rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-[var(--accent)]" placeholder="nom@exemple.com">
+        </div>
+        <div>
+          <label class="block text-xs text-[#9aa0a6] mb-1 font-medium" id="label-password">Mot de passe</label>
+          <input type="password" id="auth-password" required class="w-full bg-[#131314] border border-[#303133] rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-[var(--accent)]" placeholder="••••••••">
+          <button type="button" id="forgot-password-btn" class="text-xs underline mt-2" style="color:var(--accent)">Mot de passe oublié ?</button>
+        </div>
+        <button type="submit" id="auth-submit-btn" class="w-full rounded-xl py-3 text-sm font-medium transition mt-2" style="background: var(--accent-strong); color: #0d0e0f;">
+          Se connecter
+        </button>
+      </form>
+
+      <div class="mt-5 flex flex-col items-center gap-3">
+        <div class="w-full flex items-center gap-3 text-xs text-[#9aa0a6]">
+          <div class="flex-1 h-px bg-[#303133]"></div>
+          <span id="txt-or">ou</span>
+          <div class="flex-1 h-px bg-[#303133]"></div>
+        </div>
+        <div id="google-btn-container" class="w-full flex justify-center"></div>
+      </div>
+
+      <div class="mt-6 text-center text-xs text-[#9aa0a6]">
+        <span id="auth-toggle-text">Pas encore de compte ?</span>
+        <button id="auth-toggle-btn" class="underline ml-1 focus:outline-none" style="color: var(--accent);">Créer un compte</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- APP -->
+  <div class="alu-app hidden" id="app-container">
+    <aside class="alu-sidebar" id="alu-sidebar">
+      <div class="alu-sidebar-top">
+        <div class="alu-brand">
+          <div class="alu-brand-icon">A</div>
+          <span class="alu-brand-name">Aluetoo</span>
+        </div>
+      </div>
+      <button class="alu-new-chat" id="new-chat-btn" type="button" title="Nouvelle conversation" aria-label="Nouvelle conversation">
+        <span class="material-symbols-outlined">add</span>
+        <span id="txt-new-chat">Nouvelle conversation</span>
+      </button>
+      <div class="alu-nav-items">
+        <div class="relative px-2 mb-2">
+          <input type="text" id="search-history" placeholder="Rechercher une discussion..." class="w-full bg-[#131314] border border-[#303133] rounded-xl pl-3 pr-3 py-2 text-xs text-white focus:outline-none focus:border-[var(--accent)]">
+        </div>
+        <button class="alu-nav-item" title="Mode Code" aria-label="Mode Code" onclick="window.open('https://aluetoo.github.io/alu-code/', '_blank')">
+          <span class="material-symbols-outlined">code</span>
+          <span id="txt-mode-code">Mode Code</span>
+        </button>
+      </div>
+      <div class="alu-history-section">
+        <p class="alu-section-label" id="txt-last">Le dernier</p>
+        <div class="alu-history-list" id="history-list">
+          <div class="alu-history-empty" id="txt-no-conv">Aucune conversation</div>
+        </div>
+      </div>
+      <div class="alu-activity">
+        <button class="alu-nav-item" id="events-nav-btn" type="button" title="Événements" aria-label="Événements">
+          <span class="material-symbols-outlined">event</span>
+          <span id="txt-activity">Événements</span>
+        </button>
+      </div>
+      <div class="alu-user-block">
+        <div class="alu-user-row">
+          <div class="alu-avatar" id="user-avatar">LE</div>
+          <div class="alu-user-info">
+            <p class="alu-user-name" id="user-display-name">LEO</p>
+          </div>
+          <button class="alu-settings-btn" id="settings-btn" title="Paramètres">
+            <span class="material-symbols-outlined">settings</span>
+          </button>
+          <button class="alu-settings-btn" id="logout-btn" title="Se déconnecter">
+            <span class="material-symbols-outlined">logout</span>
+          </button>
+        </div>
+        <div class="alu-loc-block">
+          <span class="material-symbols-outlined" style="font-size: 16px; margin-top: 2px;">location_on</span>
+          <div>
+            <p class="alu-loc-name" id="current-location">Belgique</p>
+            <p class="alu-loc-desc" id="txt-loc-desc">En fonction de votre lieu de résidence</p>
+            <button class="alu-loc-update" id="update-location-btn">Mettre à jour l'emplacement</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+    <div class="fixed inset-0 bg-black/50 z-40 hidden" id="sidebar-backdrop"></div>
+    <main class="alu-main">
+      <div class="alu-topbar">
+        <div class="alu-topbar-left">
+          <button class="alu-sidebar-toggle" id="mobile-sidebar-toggle" type="button" title="Afficher ou réduire le menu" aria-label="Afficher ou réduire le menu" aria-expanded="true">
+            <span class="material-symbols-outlined" style="font-size: 24px;">menu_open</span>
+          </button>
+        </div>
+        <div class="alu-topbar-right">
+          <button class="alu-support-btn" id="support-aluetoo-btn" type="button" aria-label="Soutenir Aluetoo">
+            <span class="material-symbols-outlined" style="font-size: 18px;">volunteer_activism</span>
+            <span>Soutenir Aluetoo</span>
+          </button>
+          <button class="alu-upgrade-btn" id="upgrade-btn">
+            <span class="material-symbols-outlined" style="font-size: 18px;">auto_awesome</span>
+            <span id="txt-upgrade">Passez à une formule supérieure</span>
+          </button>
+        </div>
+      </div>
+      <div class="alu-conversation" id="conversation-container">
+        <section id="upcoming-events" class="hidden" aria-label="Événements programmés"></section>
+        <section id="community-announcements" class="hidden" aria-label="Annonces communautaires" style="padding:18px 18px 0;max-width:850px;margin:0 auto;width:100%;"></section>
+        <div class="alu-welcome" id="welcome-screen">
+          <h1 class="alu-welcome-title" id="welcome-text">Avez-vous de nouvelles idées ?</h1>
+        </div>
+        <div class="alu-messages" id="chat-messages"></div>
+      </div>
+      <div class="alu-composer-wrap">
+        <div class="alu-composer" id="composer-box">
+          <div id="attached-file-preview" class="hidden flex items-center gap-2 mb-2 p-1.5 bg-[#131314] border border-[#303133] rounded-xl max-w-max text-xs">
+            <span class="material-symbols-outlined text-sm" style="color: var(--accent);">description</span>
+            <span id="attached-file-name" class="text-gray-300 max-w-[180px] truncate">fichier.txt</span>
+            <button class="text-gray-500 hover:text-red-400 ml-1" id="remove-file-btn">
+              <span class="material-symbols-outlined text-xs">close</span>
+            </button>
+          </div>
+          <textarea class="alu-textarea" id="chat-input" placeholder="Demandez à Aluetoo" rows="1"></textarea>
+          <div class="alu-composer-bar">
+            <div class="alu-composer-tools-left">
+              <input type="file" id="real-file-input" class="hidden">
+              <button class="alu-tool-btn alu-attach-btn" id="attach-btn">
+                <span class="material-symbols-outlined">add</span>
+              </button>
+              <button class="alu-tool-btn" id="image-btn">
+                <span class="material-symbols-outlined">image</span>
+              </button>
+            </div>
+            <div class="alu-composer-tools-right relative flex items-center gap-2">
+              <div class="alu-model-pill alu-model-pill-btn" id="input-model-indicator-btn">
+                <span id="input-model-indicator">Oxygen</span>
+              </div>
+              <div class="alu-model-menu-bottom" id="model-dropdown-bottom">
+                <button class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-[#2a2b2d] text-sm flex items-center transition alu-model-opt" data-model="fast-lite">
+                  Oxygen
+                  <span class="text-xs text-gray-500 ml-auto" id="count-fast-lite">(20/20)</span>
+                </button>
+                <button class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-[#2a2b2d] text-sm flex items-center transition alu-model-opt" data-model="super-fast">
+                  Argon
+                  <span class="text-xs text-gray-500 ml-auto" id="count-super-fast">(10/10)</span>
+                </button>
+                <button class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-[#2a2b2d] text-sm flex items-center transition alu-model-opt" data-model="pro">
+                  Calcite
+                  <span class="text-xs text-gray-500 ml-auto" id="count-pro">(5/5)</span>
+                </button>
+              </div>
+              <button class="alu-send-btn" id="send-btn" disabled>
+                <span class="material-symbols-outlined" style="font-size: 20px;">arrow_forward</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- PARAMÈTRES -->
+  <div id="settings-screen">
+    <div class="settings-header">
+      <button class="settings-back-btn" id="settings-back-btn" aria-label="Retour"><span class="material-symbols-outlined">arrow_back</span></button>
+      <button type="button" id="settings-category-back" class="settings-category-back" aria-label="Retour aux catégories" style="display:none"><span class="material-symbols-outlined">chevron_left</span></button>
+      <h2 class="settings-title" id="txt-settings-title">Paramètres</h2>
+    </div>
+    <div class="settings-content settings-organized">
+      <div id="settings-category-menu" class="settings-category-menu">
+        <button type="button" class="settings-category-tile" data-settings-category="account"><span class="material-symbols-outlined">person</span><span class="settings-category-copy"><strong id="txt-account-section">Compte</strong><small id="txt-account-description">Informations et sécurité du compte</small></span><span class="material-symbols-outlined settings-chevron">chevron_right</span></button>
+        <button type="button" class="settings-category-tile" data-settings-category="language"><span class="material-symbols-outlined">translate</span><span class="settings-category-copy"><strong id="txt-lang-section">Langue</strong><small id="txt-language-description">Choisissez la langue de l’application</small></span><span class="material-symbols-outlined settings-chevron">chevron_right</span></button>
+        <button type="button" class="settings-category-tile" data-settings-category="colors"><span class="material-symbols-outlined">palette</span><span class="settings-category-copy"><strong id="txt-accent-section">Couleur d’accentuation</strong><small id="txt-color-description">Personnalisez les couleurs de l’interface</small></span><span class="material-symbols-outlined settings-chevron">chevron_right</span></button>
+         <button type="button" class="settings-category-tile" data-settings-category="appearance"><span class="material-symbols-outlined">blur_on</span><span class="settings-category-copy"><strong id="txt-appearance-section">Apparence</strong><small id="txt-appearance-description">Transparence et effet verre dépoli</small></span><span class="material-symbols-outlined settings-chevron">chevron_right</span></button>
+      </div>
+      <section class="settings-section settings-card settings-category-panel" data-settings-panel="account" style="display:none">
+        <div class="settings-card-heading"><span class="material-symbols-outlined">person</span><div><h3 id="txt-account-panel-section">Compte</h3><p id="txt-account-panel-description">Informations et sécurité du compte</p></div></div>
+        <div class="settings-account-info">
+          <div class="settings-account-row"><span id="txt-account-name-label">Nom</span><strong id="account-settings-name"></strong></div>
+          <div class="settings-account-row"><span id="txt-account-email-label">Adresse e-mail</span><strong id="account-settings-email"></strong></div>
+          <div class="settings-account-row"><span id="txt-google-status-label">Google</span><strong id="account-google-status">—</strong></div>
+        </div>
+        <button type="button" id="disconnect-google-btn" class="settings-action-btn"><span class="material-symbols-outlined">link_off</span><span id="txt-disconnect-google">Déconnecter Google</span></button>
+        <button type="button" id="change-password-btn" class="settings-action-btn"><span class="material-symbols-outlined">lock_reset</span><span id="txt-change-password">Changer mon mot de passe</span></button>
+        <button type="button" id="settings-logout-btn" class="settings-action-btn"><span class="material-symbols-outlined">logout</span><span id="txt-settings-logout">Se déconnecter</span></button>
+        <button type="button" id="delete-account-btn" class="settings-action-btn danger"><span class="material-symbols-outlined">delete_forever</span><span id="txt-delete-account">Supprimer définitivement mon compte</span></button>
+        <p class="settings-help-text" id="txt-account-help">Un code de vérification sera envoyé par e-mail pour les opérations sensibles.</p>
+      </section>
+      <section class="settings-section settings-card settings-category-panel" data-settings-panel="language" style="display:none">
+        <div class="settings-card-heading"><span class="material-symbols-outlined">translate</span><div><h3 id="txt-lang-panel-section">Langue</h3><p id="txt-language-panel-description">Choisissez la langue de l’application</p></div></div>
+        <div class="alu-lang-grid settings-language-grid">
+          <button class="alu-lang-btn" data-lang="fr">🇫🇷 Français</button><button class="alu-lang-btn" data-lang="pl">🇵🇱 Polski</button>
+          <button class="alu-lang-btn" data-lang="en">🇬🇧 English</button><button class="alu-lang-btn" data-lang="nl">🇳🇱 Nederlands</button>
+          <button class="alu-lang-btn" data-lang="de">🇩🇪 Deutsch</button><button class="alu-lang-btn" data-lang="es">🇪🇸 Español</button>
+          <button class="alu-lang-btn" data-lang="it">🇮🇹 Italiano</button>
+        </div>
+      </section>
+      <section class="settings-section settings-card settings-category-panel" data-settings-panel="colors" style="display:none">
+        <div class="settings-card-heading"><span class="material-symbols-outlined">palette</span><div><h3 id="txt-accent-panel-section">Couleur d’accentuation</h3><p id="txt-color-panel-description">Personnalisez les couleurs de l’interface</p></div></div>
+        <div class="alu-accent-grid">
+          <button class="alu-color-swatch" data-color="white" style="background:#e3e3e3" title="Blanc"><span>Blanc</span></button>
+          <button class="alu-color-swatch" data-color="red" style="background:#ef4444" title="Rouge"><span>Rouge</span></button>
+          <button class="alu-color-swatch" data-color="green" style="background:#22c55e" title="Vert"><span>Vert</span></button>
+          <button class="alu-color-swatch" data-color="blue" style="background:#3b82f6" title="Bleu"><span>Bleu</span></button>
+          <button class="alu-color-swatch" data-color="mauve" style="background:#a78bfa" title="Mauve"><span>Mauve</span></button>
+          <button class="alu-color-swatch" data-color="pink" style="background:#ec4899" title="Rose"><span>Rose</span></button>
+          <button class="alu-color-swatch" data-color="turquoise" style="background:#14b8a6" title="Turquoise"><span>Turquoise</span></button>
+          <button class="alu-color-swatch" data-color="orange" style="background:#f97316" title="Orange"><span>Orange</span></button>
+        </div>
+      </section>
+      <section class="settings-section settings-card settings-category-panel" data-settings-panel="appearance" style="display:none">
+         <div class="settings-card-heading"><span class="material-symbols-outlined">blur_on</span><div><h3 id="txt-appearance-panel-title">Mode transparence</h3><p id="txt-appearance-panel-description">Active un effet glassmorphism sur l’interface</p></div></div>
+         <div class="settings-appearance-row"><div><strong id="txt-glass-toggle-title">Effet glassmorphism</strong><small id="txt-glass-toggle-description">Rends les panneaux translucides et floutés</small></div><label class="settings-switch" aria-label="Activer le mode transparence"><input type="checkbox" id="glass-mode-toggle"><span class="settings-switch-track"></span></label></div>
+         
+       </section>
+    </div>
+  </div>
+
+
+
+   <!-- ACCOUNT SECURITY MODAL -->
+  <div id="account-security-modal" class="fixed inset-0 bg-black/75 flex items-center justify-center p-4 hidden" style="z-index:120">
+    <div class="bg-[#1e1f20] border border-[#45464a] p-6 rounded-2xl w-full max-w-md shadow-2xl">
+      <h3 id="account-modal-title" class="text-lg font-semibold mb-2">Sécurité du compte</h3>
+      <p id="account-modal-description" class="text-sm text-[#aeb2b8] mb-4">Vérifiez votre adresse e-mail.</p>
+      <label class="block text-xs text-[#9aa0a6] mb-1">Adresse e-mail</label>
+      <input id="account-modal-email" type="email" autocomplete="email" class="w-full bg-[#131314] border border-[#45464a] rounded-xl px-4 py-3 text-sm mb-3" />
+      <button id="account-send-code-btn" type="button" class="w-full rounded-xl py-3 text-sm font-medium mb-3" style="background:var(--accent-strong);color:#0d0e0f">Envoyer le code</button>
+      <div id="account-code-step" class="hidden">
+        <label class="block text-xs text-[#9aa0a6] mb-1">Code reçu par e-mail</label>
+        <input id="account-modal-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="8" class="w-full bg-[#131314] border border-[#45464a] rounded-xl px-4 py-3 text-sm mb-3" placeholder="Code de vérification" />
+        <button id="account-verify-code-btn" type="button" class="w-full rounded-xl py-3 text-sm font-medium mb-3" style="background:var(--accent-strong);color:#0d0e0f">Vérifier le code</button>
+      </div>
+      <div id="account-password-step" class="hidden">
+        <label class="block text-xs text-[#9aa0a6] mb-1">Nouveau mot de passe</label>
+        <input id="account-new-password" type="password" autocomplete="new-password" minlength="8" class="w-full bg-[#131314] border border-[#45464a] rounded-xl px-4 py-3 text-sm mb-3" placeholder="8 caractères minimum" />
+        <label class="block text-xs text-[#9aa0a6] mb-1">Confirmer le mot de passe</label>
+        <input id="account-confirm-password" type="password" autocomplete="new-password" minlength="8" class="w-full bg-[#131314] border border-[#45464a] rounded-xl px-4 py-3 text-sm mb-3" placeholder="Répétez le mot de passe" />
+        <button id="account-save-password-btn" type="button" class="w-full rounded-xl py-3 text-sm font-medium mb-3" style="background:var(--accent-strong);color:#0d0e0f">Enregistrer le nouveau mot de passe</button>
+      </div>
+      <button id="account-modal-cancel-btn" type="button" class="w-full text-sm text-[#aeb2b8] py-2">Annuler</button>
+    </div>
+  </div>
+
+  <!-- BONUS MODAL -->
+  <div id="bonus-modal" class="fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-[#1e1f20] border border-[#303133] p-6 rounded-2xl w-full max-w-sm shadow-2xl text-center">
+      <h3 class="text-lg font-medium mb-2 text-white" id="txt-bonus-title">Message Bonus Quotidien</h3>
+      <p class="text-xs text-[#9aa0a6] mb-4" id="txt-bonus-desc">Les messages bonus sont attribués par l'administration et contrôlés par le serveur.</p>
+      <div class="bg-[#131314] border border-[#303133] rounded-xl py-3 px-4 mb-4 font-mono text-xl tracking-widest font-bold select-all" id="daily-code-display" style="color: var(--accent);">...</div>
+      <input type="text" id="bonus-code-input" class="w-full bg-[#131314] border border-[#303133] rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-[var(--accent)] text-white mb-4 text-center uppercase font-mono" placeholder="Recopiez le code ici">
+      <div class="flex justify-end gap-2 w-full">
+        <button id="close-bonus-modal" class="px-4 py-2 text-sm font-medium text-gray-400 hover:text-white transition">Fermer</button>
+        <button id="submit-bonus-btn" class="rounded-xl px-4 py-2 text-sm font-medium transition" style="background: var(--accent-strong); color: #0d0e0f;">Activer mon bonus</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./legacy.js"></script>
+</body>
+</html>
