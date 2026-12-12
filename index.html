@@ -1229,6 +1229,17 @@
     .alu-theme-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:6px 0 14px}
     .alu-theme-btn{padding:12px 8px;border-radius:16px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:.86rem;font-weight:600}
     .alu-theme-btn.active{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent)}
+    /* Corrections mode blanc + verre */
+    html.light-mode .alu-composer textarea{background:transparent!important;border:none!important}
+    html.light-mode.glass-mode .alu-sidebar,html.light-mode.glass-mode .alu-composer{background:rgba(255,255,255,.72)!important}
+    html.light-mode .alu-msg-user .alu-msg-body,html.light-mode.glass-mode .alu-msg-user .alu-msg-body{background:#e8e8eb!important;color:#17181a!important}
+    html.light-mode .alu-history-item,html.light-mode .alu-history-item span{color:var(--text)!important}
+    html.light-mode #search-history{background:#ffffff!important;color:var(--text)!important;border-color:#dcdce0!important}
+    html.light-mode .alu-msg-action,html.light-mode.glass-mode .alu-msg-action{background:rgba(255,255,255,.75)!important;color:var(--text)!important;border-color:rgba(0,0,0,.1)!important}
+    html.light-mode .alu-support-btn,html.light-mode .alu-sidebar-toggle{color:var(--text)!important}
+    html.light-mode .alu-brand-icon img,html.light-mode .alu-landing-logo{filter:invert(1)}
+    html.light-mode .alu-source-chip,html.light-mode.glass-mode .alu-source-chip{background:rgba(255,255,255,.75)!important;color:var(--text)!important;border-color:rgba(0,0,0,.1)!important}
+    html.light-mode .alu-model-pill,html.light-mode.glass-mode .alu-model-pill{color:var(--text)!important}
     /* Menu pièces jointes */
     .alu-attach-menu { position:absolute; bottom:calc(100% + 10px); left:0; z-index:40; min-width:230px; background:#202123; border:1px solid rgba(255,255,255,.12); border-radius:20px; padding:6px; box-shadow:0 12px 36px rgba(0,0,0,.45); }
     .alu-attach-menu button { display:flex; align-items:center; gap:10px; width:100%; text-align:left; padding:10px 12px; border-radius:14px; font-size:.9rem; color:var(--text); }
