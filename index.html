@@ -52,7 +52,7 @@
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
     }
-    html, body {
+    html, body { touch-action: manipulation;
       margin: 0;
       padding: 0;
       min-height: 100%;
@@ -1237,7 +1237,6 @@
       </section>
       <section class="alu-landing-pitch hidden">
         <img class="alu-landing-logo" src="./aluetoo.ico?v=4" alt="Aluetoo">
-        <p style="letter-spacing:.35em;font-size:.8rem;font-weight:700;color:var(--muted);margin-bottom:-10px">VALUE</p>
         <h1 class="alu-landing-title">Aluetoo AI</h1>
         <p class="alu-landing-sub" data-i18n="landingTagline">L'assistant virtuel du projet Aluetoo, créé par Léo. Posez vos questions, joignez vos documents, recherchez sur le Web — en 7 langues.</p>
         <div class="alu-landing-models">
@@ -1256,7 +1255,7 @@
       <button type="button" id="auth-back-btn" data-i18n="backPresentation" class="text-xs underline mb-4" style="color:var(--accent)">← Retour à la présentation</button>
       <div class="flex items-center gap-2 mb-6 justify-center">
         <span class="text-2xl font-semibold" style="color: var(--accent);">✦</span>
-        <h2 class="text-2xl font-medium tracking-tight" id="auth-title">Connexion à Aluetoo</h2>
+        <div><p style="letter-spacing:.35em;font-size:.7rem;font-weight:700;color:var(--muted);text-align:center">VALUE</p><h2 class="text-2xl font-medium tracking-tight" id="auth-title">Connexion à Aluetoo</h2></div>
       </div>
       <form id="auth-form" class="space-y-4" data-mode="login" data-step="1">
         <p id="auth-step-indicator" class="text-xs text-[#9aa0a6] hidden"></p>
@@ -1707,6 +1706,8 @@
     const otpTranslations={"fr": {"enterCode": "Entrez le code reçu par e-mail", "codeSent": "Un code de vérification vient de vous être envoyé par e-mail.", "resendCode": "Renvoyer le code", "invalidCode": "Code incorrect ou expiré. Veuillez réessayer.", "systemPromptTitle": "Prompt système personnel", "systemPromptDesc": "Ces instructions seront ajoutées au prompt système d'Aluetoo pour vos conversations.", "systemPromptPlaceholder": "Exemple : Répondez toujours brièvement et avec des exemples.", "save": "Enregistrer", "saved": "Enregistré ✓"}, "en": {"enterCode": "Enter the code received by email", "codeSent": "A verification code has just been sent to your email.", "resendCode": "Resend the code", "invalidCode": "Incorrect or expired code. Please try again.", "systemPromptTitle": "Personal system prompt", "systemPromptDesc": "These instructions will be added to Aluetoo's system prompt for your conversations.", "systemPromptPlaceholder": "Example: Always answer briefly with examples.", "save": "Save", "saved": "Saved ✓"}, "pl": {"enterCode": "Wpisz kod otrzymany e-mailem", "codeSent": "Kod weryfikacyjny został wysłany na Twój e-mail.", "resendCode": "Wyślij kod ponownie", "invalidCode": "Nieprawidłowy lub wygasły kod. Spróbuj ponownie.", "systemPromptTitle": "Osobisty prompt systemowy", "systemPromptDesc": "Te instrukcje zostaną dodane do promptu systemowego Aluetoo w Twoich rozmowach.", "systemPromptPlaceholder": "Przykład: Odpowiadaj zawsze krótko i z przykładami.", "save": "Zapisz", "saved": "Zapisano ✓"}, "nl": {"enterCode": "Voer de code in die u per e-mail hebt ontvangen", "codeSent": "Er is een verificatiecode naar uw e-mail gestuurd.", "resendCode": "Code opnieuw versturen", "invalidCode": "Onjuiste of verlopen code. Probeer opnieuw.", "systemPromptTitle": "Persoonlijke systeemprompt", "systemPromptDesc": "Deze instructies worden toegevoegd aan de systeemprompt van Aluetoo voor uw gesprekken.", "systemPromptPlaceholder": "Voorbeeld: Antwoord altijd kort en met voorbeelden.", "save": "Opslaan", "saved": "Opgeslagen ✓"}, "de": {"enterCode": "Geben Sie den per E-Mail erhaltenen Code ein", "codeSent": "Ein Bestätigungscode wurde an Ihre E-Mail gesendet.", "resendCode": "Code erneut senden", "invalidCode": "Falscher oder abgelaufener Code. Bitte erneut versuchen.", "systemPromptTitle": "Persönlicher System-Prompt", "systemPromptDesc": "Diese Anweisungen werden zum System-Prompt von Aluetoo für Ihre Gespräche hinzugefügt.", "systemPromptPlaceholder": "Beispiel: Antworten Sie immer kurz und mit Beispielen.", "save": "Speichern", "saved": "Gespeichert ✓"}, "es": {"enterCode": "Introduce el código recibido por correo", "codeSent": "Se ha enviado un código de verificación a tu correo.", "resendCode": "Reenviar el código", "invalidCode": "Código incorrecto o caducado. Inténtalo de nuevo.", "systemPromptTitle": "Prompt de sistema personal", "systemPromptDesc": "Estas instrucciones se añadirán al prompt de sistema de Aluetoo para tus conversaciones.", "systemPromptPlaceholder": "Ejemplo: Responde siempre brevemente y con ejemplos.", "save": "Guardar", "saved": "Guardado ✓"}, "it": {"enterCode": "Inserisci il codice ricevuto via e-mail", "codeSent": "Un codice di verifica è stato inviato alla tua e-mail.", "resendCode": "Reinvia il codice", "invalidCode": "Codice errato o scaduto. Riprova.", "systemPromptTitle": "Prompt di sistema personale", "systemPromptDesc": "Queste istruzioni saranno aggiunte al prompt di sistema di Aluetoo per le tue conversazioni.", "systemPromptPlaceholder": "Esempio: Rispondi sempre in breve e con esempi.", "save": "Salva", "saved": "Salvato ✓"}};
     Object.entries(otpTranslations).forEach(([lang,values])=>{translations[lang]={...translations[lang],...values};});
     Object.entries({"fr": {"chooseAccent": "Choisissez votre couleur d'accentuation"}, "en": {"chooseAccent": "Choose your accent color"}, "pl": {"chooseAccent": "Wybierz kolor akcentu"}, "nl": {"chooseAccent": "Kies uw accentkleur"}, "de": {"chooseAccent": "Wählen Sie Ihre Akzentfarbe"}, "es": {"chooseAccent": "Elige tu color de acento"}, "it": {"chooseAccent": "Scegli il tuo colore di accento"}}).forEach(([lang,values])=>{translations[lang]={...translations[lang],...values};});
+    document.addEventListener("gesturestart", (e) => e.preventDefault());
+    document.addEventListener("touchmove", (e) => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
     function t(key) {
       return translations[currentLang][key] || translations.fr[key] || key;
     }
