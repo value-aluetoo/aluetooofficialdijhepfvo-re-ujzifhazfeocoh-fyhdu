@@ -2241,17 +2241,61 @@
         e.preventDefault();
         setAuthMode(!isSignUpMode);
       });
-      const showAuthForm = (signup) => {
-        document.querySelector(".alu-landing-pitch").classList.add("hidden");
-        document.getElementById("landing-login-section").classList.remove("hidden");
-        setAuthMode(signup);
-        document.getElementById("auth-email").focus();
+      let lastAuthButton = null;
+      const morphAuth = (fromEl, toEl, done) => {
+        if (!fromEl || !toEl) { done && done(); return; }
+        const from = fromEl.getBoundingClientRect();
+        const ghost = document.createElement("div");
+        const cs = getComputedStyle(fromEl);
+        ghost.style.cssText = `position:fixed;z-index:999;left:${from.left}px;top:${from.top}px;width:${from.width}px;height:${from.height}px;border-radius:${cs.borderRadius};background:${cs.backgroundColor};border:1px solid ${cs.borderColor};pointer-events:none;transition:all .55s cubic-bezier(.22,1,.36,1)`;
+        document.body.appendChild(ghost);
+        requestAnimationFrame(() => {
+          const to = toEl.getBoundingClientRect();
+          ghost.style.left = to.left + "px";
+          ghost.style.top = to.top + "px";
+          ghost.style.width = to.width + "px";
+          ghost.style.height = to.height + "px";
+          ghost.style.borderRadius = "24px";
+          ghost.style.opacity = "0.25";
+        });
+        setTimeout(() => { ghost.remove(); done && done(); }, 580);
       };
-      document.getElementById("landing-choice-login").addEventListener("click", () => showAuthForm(false));
-      document.getElementById("landing-choice-signup").addEventListener("click", () => showAuthForm(true));
+      const showAuthForm = (signup, btn) => {
+        lastAuthButton = btn || document.getElementById(signup ? "landing-choice-signup" : "landing-choice-login");
+        const section = document.getElementById("landing-login-section");
+        document.querySelector(".alu-landing-pitch").classList.add("hidden");
+        section.classList.remove("hidden");
+        section.style.opacity = "0";
+        setAuthMode(signup);
+        morphAuth(lastAuthButton, section.firstElementChild || section, () => {
+          section.style.transition = "opacity .3s ease";
+          section.style.opacity = "1";
+          document.getElementById("auth-email").focus();
+        });
+      };
+      document.getElementById("landing-choice-login").addEventListener("click", (e) => showAuthForm(false, e.currentTarget));
+      document.getElementById("landing-choice-signup").addEventListener("click", (e) => showAuthForm(true, e.currentTarget));
       document.getElementById("auth-back-btn").addEventListener("click", () => {
-        document.getElementById("landing-login-section").classList.add("hidden");
+        const section = document.getElementById("landing-login-section");
+        const card = section.firstElementChild || section;
+        section.classList.add("hidden");
         document.querySelector(".alu-landing-pitch").classList.remove("hidden");
+        if (lastAuthButton) {
+          const ghostFrom = card.getBoundingClientRect();
+          const ghost = document.createElement("div");
+          ghost.style.cssText = `position:fixed;z-index:999;left:${ghostFrom.left}px;top:${ghostFrom.top}px;width:${ghostFrom.width}px;height:${ghostFrom.height}px;border-radius:24px;background:rgba(128,128,128,.25);pointer-events:none;transition:all .55s cubic-bezier(.22,1,.36,1)`;
+          document.body.appendChild(ghost);
+          requestAnimationFrame(() => {
+            const to = lastAuthButton.getBoundingClientRect();
+            ghost.style.left = to.left + "px";
+            ghost.style.top = to.top + "px";
+            ghost.style.width = to.width + "px";
+            ghost.style.height = to.height + "px";
+            ghost.style.borderRadius = "999px";
+            ghost.style.opacity = "0";
+          });
+          setTimeout(() => ghost.remove(), 580);
+        }
       });
 
       authForm.addEventListener("submit", async (e) => {
