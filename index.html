@@ -1187,7 +1187,8 @@
     .alu-msg-action[data-msg-action="regenerate"]:hover { transform:rotate(-180deg); }
     .alu-msg-user .alu-msg-actions { justify-content:flex-end; }
     .alu-msg-assistant .alu-msg-actions { padding-left:0; }
-    .alu-landing-pitch.hidden, .alu-lang-gate.hidden { display:none !important; }
+    .alu-landing-pitch.hidden, .alu-lang-gate.hidden, .alu-accent-gate.hidden { display:none !important; }
+    .alu-accent-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; width:100%; max-width:440px; }
     .alu-lang-gate { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:22px; text-align:center; padding:24px 4px; }
     .alu-lang-gate h1 { font-size:1.7rem; font-weight:650; letter-spacing:-.02em; }
     .alu-lang-gate p { color:var(--muted); margin-top:-14px; }
@@ -1218,6 +1219,20 @@
           <button type="button" class="lang-gate-btn" data-lang="de">Deutsch</button>
           <button type="button" class="lang-gate-btn" data-lang="es">Español</button>
           <button type="button" class="lang-gate-btn" data-lang="it">Italiano</button>
+        </div>
+      </section>
+      <section class="alu-lang-gate alu-accent-gate hidden" id="accent-gate">
+        <img class="alu-landing-logo" src="./aluetoo.ico?v=4" alt="Aluetoo">
+        <h1 data-i18n="chooseAccent">Choisissez votre couleur d'accentuation</h1>
+        <div class="alu-accent-grid">
+          <button class="alu-color-swatch accent-gate-btn" data-color="white" style="background:#e3e3e3" title="Blanc"><span>Blanc</span></button>
+          <button class="alu-color-swatch accent-gate-btn" data-color="red" style="background:#ef4444" title="Rouge"><span>Rouge</span></button>
+          <button class="alu-color-swatch accent-gate-btn" data-color="green" style="background:#22c55e" title="Vert"><span>Vert</span></button>
+          <button class="alu-color-swatch accent-gate-btn" data-color="blue" style="background:#3b82f6" title="Bleu"><span>Bleu</span></button>
+          <button class="alu-color-swatch accent-gate-btn" data-color="mauve" style="background:#a78bfa" title="Mauve"><span>Mauve</span></button>
+          <button class="alu-color-swatch accent-gate-btn" data-color="pink" style="background:#ec4899" title="Rose"><span>Rose</span></button>
+          <button class="alu-color-swatch accent-gate-btn" data-color="turquoise" style="background:#14b8a6" title="Turquoise"><span>Turquoise</span></button>
+          <button class="alu-color-swatch accent-gate-btn" data-color="orange" style="background:#f97316" title="Orange"><span>Orange</span></button>
         </div>
       </section>
       <section class="alu-landing-pitch hidden">
@@ -1690,6 +1705,7 @@
     Object.entries(wizardTranslations).forEach(([lang,values])=>{translations[lang]={...translations[lang],...values};});
     const otpTranslations={"fr": {"enterCode": "Entrez le code reçu par e-mail", "codeSent": "Un code de vérification vient de vous être envoyé par e-mail.", "resendCode": "Renvoyer le code", "invalidCode": "Code incorrect ou expiré. Veuillez réessayer.", "systemPromptTitle": "Prompt système personnel", "systemPromptDesc": "Ces instructions seront ajoutées au prompt système d'Aluetoo pour vos conversations.", "systemPromptPlaceholder": "Exemple : Répondez toujours brièvement et avec des exemples.", "save": "Enregistrer", "saved": "Enregistré ✓"}, "en": {"enterCode": "Enter the code received by email", "codeSent": "A verification code has just been sent to your email.", "resendCode": "Resend the code", "invalidCode": "Incorrect or expired code. Please try again.", "systemPromptTitle": "Personal system prompt", "systemPromptDesc": "These instructions will be added to Aluetoo's system prompt for your conversations.", "systemPromptPlaceholder": "Example: Always answer briefly with examples.", "save": "Save", "saved": "Saved ✓"}, "pl": {"enterCode": "Wpisz kod otrzymany e-mailem", "codeSent": "Kod weryfikacyjny został wysłany na Twój e-mail.", "resendCode": "Wyślij kod ponownie", "invalidCode": "Nieprawidłowy lub wygasły kod. Spróbuj ponownie.", "systemPromptTitle": "Osobisty prompt systemowy", "systemPromptDesc": "Te instrukcje zostaną dodane do promptu systemowego Aluetoo w Twoich rozmowach.", "systemPromptPlaceholder": "Przykład: Odpowiadaj zawsze krótko i z przykładami.", "save": "Zapisz", "saved": "Zapisano ✓"}, "nl": {"enterCode": "Voer de code in die u per e-mail hebt ontvangen", "codeSent": "Er is een verificatiecode naar uw e-mail gestuurd.", "resendCode": "Code opnieuw versturen", "invalidCode": "Onjuiste of verlopen code. Probeer opnieuw.", "systemPromptTitle": "Persoonlijke systeemprompt", "systemPromptDesc": "Deze instructies worden toegevoegd aan de systeemprompt van Aluetoo voor uw gesprekken.", "systemPromptPlaceholder": "Voorbeeld: Antwoord altijd kort en met voorbeelden.", "save": "Opslaan", "saved": "Opgeslagen ✓"}, "de": {"enterCode": "Geben Sie den per E-Mail erhaltenen Code ein", "codeSent": "Ein Bestätigungscode wurde an Ihre E-Mail gesendet.", "resendCode": "Code erneut senden", "invalidCode": "Falscher oder abgelaufener Code. Bitte erneut versuchen.", "systemPromptTitle": "Persönlicher System-Prompt", "systemPromptDesc": "Diese Anweisungen werden zum System-Prompt von Aluetoo für Ihre Gespräche hinzugefügt.", "systemPromptPlaceholder": "Beispiel: Antworten Sie immer kurz und mit Beispielen.", "save": "Speichern", "saved": "Gespeichert ✓"}, "es": {"enterCode": "Introduce el código recibido por correo", "codeSent": "Se ha enviado un código de verificación a tu correo.", "resendCode": "Reenviar el código", "invalidCode": "Código incorrecto o caducado. Inténtalo de nuevo.", "systemPromptTitle": "Prompt de sistema personal", "systemPromptDesc": "Estas instrucciones se añadirán al prompt de sistema de Aluetoo para tus conversaciones.", "systemPromptPlaceholder": "Ejemplo: Responde siempre brevemente y con ejemplos.", "save": "Guardar", "saved": "Guardado ✓"}, "it": {"enterCode": "Inserisci il codice ricevuto via e-mail", "codeSent": "Un codice di verifica è stato inviato alla tua e-mail.", "resendCode": "Reinvia il codice", "invalidCode": "Codice errato o scaduto. Riprova.", "systemPromptTitle": "Prompt di sistema personale", "systemPromptDesc": "Queste istruzioni saranno aggiunte al prompt di sistema di Aluetoo per le tue conversazioni.", "systemPromptPlaceholder": "Esempio: Rispondi sempre in breve e con esempi.", "save": "Salva", "saved": "Salvato ✓"}};
     Object.entries(otpTranslations).forEach(([lang,values])=>{translations[lang]={...translations[lang],...values};});
+    Object.entries({"fr": {"chooseAccent": "Choisissez votre couleur d'accentuation"}, "en": {"chooseAccent": "Choose your accent color"}, "pl": {"chooseAccent": "Wybierz kolor akcentu"}, "nl": {"chooseAccent": "Kies uw accentkleur"}, "de": {"chooseAccent": "Wählen Sie Ihre Akzentfarbe"}, "es": {"chooseAccent": "Elige tu color de acento"}, "it": {"chooseAccent": "Scegli il tuo colore di accento"}}).forEach(([lang,values])=>{translations[lang]={...translations[lang],...values};});
     function t(key) {
       return translations[currentLang][key] || translations.fr[key] || key;
     }
@@ -1995,6 +2011,15 @@
       document.querySelectorAll(".lang-gate-btn[data-lang]").forEach(btn => btn.addEventListener("click", () => {
         applyLanguage(btn.dataset.lang);
         document.getElementById("lang-gate").classList.add("hidden");
+        document.getElementById("accent-gate").classList.remove("hidden");
+      }));
+      document.querySelectorAll(".accent-gate-btn").forEach(btn => btn.addEventListener("click", () => {
+        const themes={white:["#e3e3e3","#e3e3e3"],red:["#f87171","#ef4444"],green:["#4ade80","#22c55e"],blue:["#60a5fa","#3b82f6"],mauve:["#c4b5fd","#a78bfa"],pink:["#f472b6","#ec4899"],turquoise:["#2dd4bf","#14b8a6"],orange:["#fb923c","#f97316"]};
+        const th=themes[btn.dataset.color]||themes.white;
+        document.documentElement.style.setProperty("--accent",th[0]);
+        document.documentElement.style.setProperty("--accent-strong",th[1]);
+        localStorage.setItem("alu_accent_color",btn.dataset.color);
+        document.getElementById("accent-gate").classList.add("hidden");
         document.querySelector(".alu-landing-pitch").classList.remove("hidden");
       }));
 
