@@ -1,0 +1,14 @@
+{
+  "name": "Aluetoo AI",
+  "short_name": "Aluetoo",
+  "description": "L'assistant virtuel du projet Aluetoo, créé par Léo.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#131314",
+  "theme_color": "#131314",
+  "icons": [
+    { "src": "./aluetoo.ico", "sizes": "128x128", "type": "image/png", "purpose": "any" }
+  ]
+}
