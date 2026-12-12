@@ -1187,6 +1187,15 @@
     .alu-msg-action[data-msg-action="regenerate"]:hover { transform:rotate(-180deg); }
     .alu-msg-user .alu-msg-actions { justify-content:flex-end; }
     .alu-msg-assistant .alu-msg-actions { padding-left:0; }
+    .alu-landing-pitch.hidden, .alu-lang-gate.hidden { display:none !important; }
+    .alu-lang-gate { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:22px; text-align:center; padding:24px 4px; }
+    .alu-lang-gate h1 { font-size:1.7rem; font-weight:650; letter-spacing:-.02em; }
+    .alu-lang-gate p { color:var(--muted); margin-top:-14px; }
+    .alu-lang-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; width:100%; max-width:440px; }
+    .alu-lang-grid button { padding:15px 16px; border-radius:18px; background:#1e1f20; border:1px solid rgba(255,255,255,.12); font-size:1rem; font-weight:600; color:var(--text); transition:transform 150ms ease,background 150ms ease,border-color 150ms ease; }
+    .alu-lang-grid button:hover { background:#2a2b2d; transform:translateY(-1px); border-color:rgba(255,255,255,.25); }
+    .alu-lang-grid button:last-child { grid-column:1 / -1; }
+    html.glass-mode .alu-lang-grid button { background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.16); backdrop-filter:blur(14px) saturate(160%); -webkit-backdrop-filter:blur(14px) saturate(160%); }
     /* Menu pièces jointes */
     .alu-attach-menu { position:absolute; bottom:calc(100% + 10px); left:0; z-index:40; min-width:230px; background:#202123; border:1px solid rgba(255,255,255,.12); border-radius:20px; padding:6px; box-shadow:0 12px 36px rgba(0,0,0,.45); }
     .alu-attach-menu button { display:flex; align-items:center; gap:10px; width:100%; text-align:left; padding:10px 12px; border-radius:14px; font-size:.9rem; color:var(--text); }
@@ -1196,13 +1205,22 @@
 <body class="bg-[#131314] text-[#e3e3e3]">
   <!-- AUTH -->
   <div id="auth-screen" class="fixed inset-0 bg-[#131314] z-50 flex p-4">
-    <div class="auth-lang-bar">
-      <button class="auth-lang-btn active" data-lang="fr">FR</button><button class="auth-lang-btn" data-lang="pl">PL</button>
-      <button class="auth-lang-btn" data-lang="en">EN</button><button class="auth-lang-btn" data-lang="nl">NL</button>
-      <button class="auth-lang-btn" data-lang="de">DE</button><button class="auth-lang-btn" data-lang="es">ES</button><button class="auth-lang-btn" data-lang="it">IT</button>
-    </div>
     <div class="alu-landing">
-      <section class="alu-landing-pitch">
+      <section class="alu-lang-gate" id="lang-gate">
+        <img class="alu-landing-logo" src="./aluetoo.ico?v=4" alt="Aluetoo">
+        <h1>Choisissez votre langue</h1>
+        <p>Choose your language · Wybierz język</p>
+        <div class="alu-lang-grid">
+          <button type="button" class="lang-gate-btn" data-lang="fr">🇫🇷 Français</button>
+          <button type="button" class="lang-gate-btn" data-lang="pl">🇵🇱 Polski</button>
+          <button type="button" class="lang-gate-btn" data-lang="en">🇬🇧 English</button>
+          <button type="button" class="lang-gate-btn" data-lang="nl">🇳🇱 Nederlands</button>
+          <button type="button" class="lang-gate-btn" data-lang="de">🇩🇪 Deutsch</button>
+          <button type="button" class="lang-gate-btn" data-lang="es">🇪🇸 Español</button>
+          <button type="button" class="lang-gate-btn" data-lang="it">🇮🇹 Italiano</button>
+        </div>
+      </section>
+      <section class="alu-landing-pitch hidden">
         <img class="alu-landing-logo" src="./aluetoo.ico?v=4" alt="Aluetoo">
         <h1 class="alu-landing-title">Aluetoo AI</h1>
         <p class="alu-landing-sub" data-i18n="landingTagline">L'assistant virtuel du projet Aluetoo, créé par Léo. Posez vos questions, joignez vos documents, recherchez sur le Web — en 7 langues.</p>
@@ -1965,7 +1983,11 @@
 
       wireAccountSecurity();
 
-      document.querySelectorAll(".auth-lang-btn[data-lang]").forEach(btn => btn.addEventListener("click", () => applyLanguage(btn.dataset.lang)));
+      document.querySelectorAll(".lang-gate-btn[data-lang]").forEach(btn => btn.addEventListener("click", () => {
+        applyLanguage(btn.dataset.lang);
+        document.getElementById("lang-gate").classList.add("hidden");
+        document.querySelector(".alu-landing-pitch").classList.remove("hidden");
+      }));
 
       let signupStep = 1;
       const renderAuthStep = () => {
