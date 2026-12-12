@@ -1206,6 +1206,10 @@
   </style>
 </head>
 <body class="bg-[#131314] text-[#e3e3e3]">
+  <div id="alu-splash" style="position:fixed;inset:0;z-index:999;background:#131314;display:flex;align-items:center;justify-content:center;transition:opacity 350ms ease">
+    <img src="./aluetoo.ico?v=4" alt="Aluetoo" style="width:84px;height:84px;object-fit:contain;animation:aluSplashPulse 1.2s ease-in-out infinite">
+    <style>@keyframes aluSplashPulse{0%,100%{opacity:.55;transform:scale(.97)}50%{opacity:1;transform:scale(1)}}</style>
+  </div>
   <!-- AUTH -->
   <div id="auth-screen" class="fixed inset-0 bg-[#131314] z-50 flex p-4">
     <div class="alu-landing">
@@ -1710,6 +1714,14 @@
     Object.entries({"fr": {"chooseAccent": "Choisissez votre couleur d'accentuation"}, "en": {"chooseAccent": "Choose your accent color"}, "pl": {"chooseAccent": "Wybierz kolor akcentu"}, "nl": {"chooseAccent": "Kies uw accentkleur"}, "de": {"chooseAccent": "Wählen Sie Ihre Akzentfarbe"}, "es": {"chooseAccent": "Elige tu color de acento"}, "it": {"chooseAccent": "Scegli il tuo colore di accento"}}).forEach(([lang,values])=>{translations[lang]={...translations[lang],...values};});
     document.addEventListener("gesturestart", (e) => e.preventDefault());
     document.addEventListener("touchmove", (e) => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
+    window.hideAluSplash = () => {
+      const el = document.getElementById("alu-splash");
+      if (!el || el.dataset.done) return;
+      el.dataset.done = "1";
+      el.style.opacity = "0";
+      setTimeout(() => el.remove(), 380);
+    };
+    setTimeout(() => window.hideAluSplash(), 5000);
     function t(key) {
       return translations[currentLang][key] || translations.fr[key] || key;
     }
@@ -2188,7 +2200,10 @@
         } catch (err) { console.warn("Retour de confirmation e-mail impossible :", err); }
       })();
       supabaseClient.auth.getSession().then(({ data, error }) => {
-        if (error || !data.session) return;
+        if (error || !data.session) {
+          if (!window.__aluAuthCallback) window.hideAluSplash();
+          return;
+        }
         authSession = data.session;
         currentUser = {
           id: data.session.user.id,
@@ -2456,6 +2471,7 @@
       }
       document.getElementById("auth-screen").classList.add("hidden");
       document.getElementById("app-container").classList.remove("hidden");
+      window.hideAluSplash();
       document.getElementById("user-display-name").innerText = currentUser.firstname;
 
       // Avatar : photo Google ou initiales
