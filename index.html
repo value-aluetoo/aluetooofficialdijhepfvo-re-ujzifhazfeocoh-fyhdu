@@ -534,7 +534,7 @@
     html.glass-mode #settings-screen,
     html.glass-mode #upcoming-events > div,
     html.glass-mode #community-announcements > div{background:rgba(30,31,32,var(--glass-alpha))!important;border-color:rgba(255,255,255,.13)!important;backdrop-filter:blur(var(--glass-blur)) saturate(165%)!important;-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(165%)!important}
-    html.glass-mode .alu-msg-assistant .alu-msg-body{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.07);border-radius:24px;padding:14px 16px;backdrop-filter:blur(var(--glass-blur)) saturate(150%);-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(150%)}
+    html.glass-mode .alu-msg-assistant .alu-msg-body{background:transparent;border:none;padding:0}
     /* ========== MAIN ========== */
     .alu-main {
       position: relative !important;
@@ -1189,7 +1189,7 @@
     .alu-msg-action:hover { background:rgba(255,255,255,.1); color:var(--text); }
     .alu-msg-action[data-msg-action="regenerate"]:hover { transform:rotate(-180deg); }
     .alu-msg-user .alu-msg-actions { justify-content:flex-end; }
-    .alu-msg-assistant .alu-msg-actions { padding-left:44px; }
+    .alu-msg-assistant .alu-msg-actions { padding-left:0; }
     /* Menu pièces jointes */
     .alu-attach-menu { position:absolute; bottom:calc(100% + 10px); left:0; z-index:40; min-width:230px; background:rgba(32,33,35,.92); backdrop-filter:blur(16px) saturate(160%); -webkit-backdrop-filter:blur(16px) saturate(160%); border:1px solid rgba(255,255,255,.12); border-radius:20px; padding:6px; box-shadow:0 12px 36px rgba(0,0,0,.45); }
     .alu-attach-menu button { display:flex; align-items:center; gap:10px; width:100%; text-align:left; padding:10px 12px; border-radius:14px; font-size:.9rem; color:var(--text); }
@@ -2881,7 +2881,6 @@
       wrapper.className = `alu-msg alu-msg-${sender}`;
       if (sender === "assistant") {
         wrapper.innerHTML = `
-          <div class="alu-msg-avatar"><img src="./aluetoo.ico?v=4" alt="Aluetoo" style="width:100%;height:100%;object-fit:contain;padding:4px;box-sizing:border-box;"></div>
           <div class="alu-msg-body">
             <div class="alu-msg-content">${text}</div>
           </div>`;
@@ -2907,6 +2906,14 @@
         actionBtn.title = "Régénérer la réponse (compte pour un message)";
         actionBtn.setAttribute("aria-label", "Régénérer la réponse");
         actionBtn.innerHTML = '<span class="material-symbols-outlined">autorenew</span>';
+        const copyBtn = document.createElement("button");
+        copyBtn.type = "button";
+        copyBtn.className = "alu-msg-action";
+        copyBtn.dataset.msgAction = "copy";
+        copyBtn.title = "Copier ce message";
+        copyBtn.setAttribute("aria-label", "Copier ce message");
+        copyBtn.innerHTML = '<span class="material-symbols-outlined">content_copy</span>';
+        actions.appendChild(copyBtn);
       }
       actions.appendChild(actionBtn);
       wrapper.appendChild(actions);
@@ -3179,6 +3186,21 @@
           if (Number(el.dataset.historyIndex) >= from) el.remove();
         });
       };
+      if (btn.dataset.msgAction === "copy") {
+        const content = wrapper.querySelector(".alu-msg-content")?.innerText || "";
+        const done = () => {
+          btn.innerHTML = '<span class="material-symbols-outlined">check</span>';
+          setTimeout(() => { btn.innerHTML = '<span class="material-symbols-outlined">content_copy</span>'; }, 1500);
+        };
+        if (navigator.clipboard?.writeText) navigator.clipboard.writeText(content).then(done).catch(() => {});
+        else {
+          const field = document.createElement("textarea");
+          field.value = content; field.style.position = "fixed"; field.style.opacity = "0";
+          document.body.appendChild(field); field.select();
+          try { document.execCommand("copy"); done(); } finally { field.remove(); }
+        }
+        return;
+      }
       if (btn.dataset.msgAction === "edit") {
         const original = conversationHistory[index]?.content || "";
         truncateFrom(index);
