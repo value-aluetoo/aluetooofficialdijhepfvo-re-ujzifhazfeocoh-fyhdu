@@ -1176,6 +1176,11 @@
     .alu-landing-login { flex:1; display:flex; }
     .alu-landing-login > div { margin:auto; width:100%; }
     @media (max-width:820px){ .alu-landing{flex-direction:column;gap:16px} .alu-landing-pitch{padding-top:44px} .alu-landing-title{font-size:1.9rem} .alu-landing-models{grid-template-columns:1fr 1fr 1fr} .alu-landing-model{padding:10px} }
+    .alu-landing-choice { display:flex; gap:12px; flex-wrap:wrap; margin-top:6px; }
+    .alu-landing-choice button { flex:1; min-width:170px; padding:15px 20px; border-radius:999px; font-size:1rem; font-weight:600; transition:transform 160ms ease,filter 160ms ease,background 160ms ease; }
+    .alu-landing-choice button:hover { transform:translateY(-1px); filter:brightness(1.08); }
+    #landing-choice-login { background:var(--accent-strong); color:#0d0e0f; }
+    #landing-choice-signup { background:rgba(255,255,255,.08); color:var(--text); border:1px solid rgba(255,255,255,.16); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); }
     /* Actions sous les messages */
     .alu-msg { flex-wrap:wrap; }
     .alu-msg-actions { display:flex; gap:6px; width:100%; margin-top:2px; }
@@ -1210,9 +1215,14 @@
           <div class="alu-landing-model"><strong>Calcite</strong><span>Le plus puissant, questions complexes et code</span><em>5 messages / jour</em></div>
         </div>
         <p class="alu-landing-sub" style="font-size:.9rem">Gratuit pour commencer. Une formule supérieure et les dons arrivent bientôt pour soutenir le projet.</p>
+        <div class="alu-landing-choice">
+          <button type="button" id="landing-choice-login">Se connecter</button>
+          <button type="button" id="landing-choice-signup">Créer un compte</button>
+        </div>
       </section>
-      <section class="alu-landing-login">
+      <section class="alu-landing-login hidden" id="landing-login-section">
     <div class="bg-[#1e1f20] border border-[#303133] p-8 rounded-3xl w-full max-w-md shadow-2xl">
+      <button type="button" id="auth-back-btn" class="text-xs underline mb-4" style="color:var(--accent)">← Retour à la présentation</button>
       <div class="flex items-center gap-2 mb-6 justify-center">
         <span class="text-2xl font-semibold" style="color: var(--accent);">✦</span>
         <h2 class="text-2xl font-medium tracking-tight" id="auth-title">Connexion à Aluetoo</h2>
@@ -1938,13 +1948,27 @@
 
       document.querySelectorAll(".auth-lang-btn[data-lang]").forEach(btn => btn.addEventListener("click", () => applyLanguage(btn.dataset.lang)));
 
+      const setAuthMode = (signup) => {
+        isSignUpMode = signup;
+        firstnameField.classList.toggle("hidden", !signup);
+        document.getElementById("forgot-password-btn").classList.toggle("hidden", signup);
+        applyLanguage(currentLang);
+      };
       document.getElementById("auth-toggle-btn").addEventListener("click", (e) => {
         e.preventDefault();
-        isSignUpMode = !isSignUpMode;
-        if (isSignUpMode) firstnameField.classList.remove("hidden");
-        else firstnameField.classList.add("hidden");
-        document.getElementById("forgot-password-btn").classList.toggle("hidden", isSignUpMode);
-        applyLanguage(currentLang);
+        setAuthMode(!isSignUpMode);
+      });
+      const showAuthForm = (signup) => {
+        document.querySelector(".alu-landing-pitch").classList.add("hidden");
+        document.getElementById("landing-login-section").classList.remove("hidden");
+        setAuthMode(signup);
+        document.getElementById(signup ? "auth-firstname" : "auth-email").focus();
+      };
+      document.getElementById("landing-choice-login").addEventListener("click", () => showAuthForm(false));
+      document.getElementById("landing-choice-signup").addEventListener("click", () => showAuthForm(true));
+      document.getElementById("auth-back-btn").addEventListener("click", () => {
+        document.getElementById("landing-login-section").classList.add("hidden");
+        document.querySelector(".alu-landing-pitch").classList.remove("hidden");
       });
 
       authForm.addEventListener("submit", async (e) => {
