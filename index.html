@@ -1881,6 +1881,13 @@
     window.renderAluUsage = function() {
       const list = document.getElementById("alu-usage-list");
       if (!list) return;
+      const resetText = (resetAt) => {
+        if (!resetAt) return "";
+        const ms = new Date(resetAt).getTime() - Date.now();
+        if (!Number.isFinite(ms) || ms <= 0) return "";
+        const h = Math.floor(ms / 3600000), m = Math.floor(ms % 3600000 / 60000);
+        return ` · Réinitialisation dans ${h > 0 ? h + " h " : ""}${m} min`;
+      };
       let totalUsed = 0, totalLimit = 0, html = "";
       ["fast-lite","super-fast","pro"].forEach(key => {
         const cfg = modelsConfig[key], q = serverQuota[key];
@@ -1888,8 +1895,13 @@
         const bonus = key === "fast-lite" && q ? q.bonus : 0;
         const pct = Math.round(used / cfg.limit * 100);
         totalUsed += used; totalLimit += cfg.limit;
-        html += `<div class="alu-usage-row"><div class="alu-usage-head"><strong>${cfg.name}</strong><span class="alu-usage-pct">${pct}%</span></div><div class="alu-usage-bar"><div class="alu-usage-fill" style="width:${pct}%"></div></div><div class="alu-usage-detail">${used}/${cfg.limit} ${t("usageUsed")} · ${cfg.limit - used + bonus} ${t("usageRemaining")}${bonus ? " · +" + bonus + " " + t("usageBonus") : ""}</div></div>`;
+        html += `<div class="alu-usage-row"><div class="alu-usage-head"><strong>${cfg.name}</strong><span class="alu-usage-pct">${pct}%</span></div><div class="alu-usage-bar"><div class="alu-usage-fill" style="width:${pct}%"></div></div><div class="alu-usage-detail">${used}/${cfg.limit} ${t("usageUsed")} · ${cfg.limit - used + bonus} ${t("usageRemaining")}${bonus ? " · +" + bonus + " " + t("usageBonus") : ""}${resetText(q?.resetAt)}</div></div>`;
       });
+      const sq = serverQuota.search;
+      if (sq) {
+        const spct = Math.round(sq.used / sq.limit * 100);
+        html += `<div class="alu-usage-row"><div class="alu-usage-head"><strong>${t("usageSearch")}</strong><span class="alu-usage-pct">${spct}%</span></div><div class="alu-usage-bar"><div class="alu-usage-fill" style="width:${spct}%"></div></div><div class="alu-usage-detail">${sq.used}/${sq.limit} ${t("usageUsed")} · ${sq.limit - sq.used} ${t("usageRemaining")}${resetText(sq.resetAt)}</div></div>`;
+      }
       const totalPct = Math.round(totalUsed / totalLimit * 100);
       list.innerHTML = `<div class="alu-usage-row"><div class="alu-usage-head"><strong>${t("usageTotal")}</strong><span class="alu-usage-pct">${totalPct}%</span></div><div class="alu-usage-bar"><div class="alu-usage-fill" style="width:${totalPct}%"></div></div><div class="alu-usage-detail">${totalUsed}/${totalLimit} ${t("usageUsed")}</div></div>` + html;
     };
@@ -2995,8 +3007,14 @@
           serverQuota[quotaModel] = {
             used: quotaUsed,
             limit: quotaLimit,
-            bonus: Number.isFinite(bonusRemaining) ? bonusRemaining : 0
+            bonus: Number.isFinite(bonusRemaining) ? bonusRemaining : 0,
+            resetAt: response.headers.get("X-Aluetoo-Quota-Reset") || null
           };
+          const searchUsed = Number(response.headers.get("X-Aluetoo-Search-Used"));
+          const searchLimit = Number(response.headers.get("X-Aluetoo-Search-Limit"));
+          if (Number.isFinite(searchUsed) && Number.isFinite(searchLimit)) {
+            serverQuota.search = { used: searchUsed, limit: searchLimit, resetAt: response.headers.get("X-Aluetoo-Search-Reset") || null };
+          }
           updateLimitCountersDisplay();
         }
 
