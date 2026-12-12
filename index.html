@@ -1247,10 +1247,11 @@
         <div id="email-field">
           <label class="block text-xs text-[#9aa0a6] mb-1 font-medium" id="label-email">Adresse e-mail</label>
           <input type="email" id="auth-email" class="w-full bg-[#131314] border border-[#303133] rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-[var(--accent)]" placeholder="nom@exemple.com">
-          <div id="confirm-email-field" class="hidden mt-3">
-            <label class="block text-xs text-[#9aa0a6] mb-1 font-medium" data-i18n="confirmEmail">Confirmez votre adresse e-mail</label>
-            <input type="email" id="auth-email-confirm" class="w-full bg-[#131314] border border-[#303133] rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-[var(--accent)]" placeholder="nom@exemple.com">
-          </div>
+        </div>
+        <div id="code-field" class="hidden">
+          <label class="block text-xs text-[#9aa0a6] mb-1 font-medium" data-i18n="enterCode">Entrez le code reçu par e-mail</label>
+          <input type="text" id="auth-code" inputmode="numeric" autocomplete="one-time-code" maxlength="8" class="w-full bg-[#131314] border border-[#303133] rounded-xl px-4 py-3 text-sm tracking-widest focus:outline-none focus:border-[var(--accent)]" placeholder="123456">
+          <button type="button" id="resend-code-btn" data-i18n="resendCode" class="text-xs underline mt-2" style="color:var(--accent)">Renvoyer le code</button>
         </div>
         <div id="password-field">
           <label class="block text-xs text-[#9aa0a6] mb-1 font-medium" id="label-password">Mot de passe</label>
@@ -1448,6 +1449,12 @@
         <button type="button" id="change-password-btn" class="settings-action-btn"><span class="material-symbols-outlined">lock_reset</span><span id="txt-change-password">Changer mon mot de passe</span></button>
         <button type="button" id="settings-logout-btn" class="settings-action-btn"><span class="material-symbols-outlined">logout</span><span id="txt-settings-logout">Se déconnecter</span></button>
         <button type="button" id="delete-account-btn" class="settings-action-btn danger"><span class="material-symbols-outlined">delete_forever</span><span id="txt-delete-account">Supprimer définitivement mon compte</span></button>
+        <div style="margin-top:14px">
+          <strong data-i18n="systemPromptTitle" style="display:block;font-size:.95rem">Prompt système personnel</strong>
+          <p class="settings-help-text" data-i18n="systemPromptDesc" style="margin:4px 0 8px">Ces instructions seront ajoutées au prompt système d'Aluetoo pour vos conversations.</p>
+          <textarea id="custom-system-prompt" rows="4" maxlength="1000" data-i18n-placeholder="systemPromptPlaceholder" placeholder="Exemple : Répondez toujours brièvement et avec des exemples." style="width:100%;background:#131314;border:1px solid #303133;border-radius:16px;padding:12px;font-size:.9rem;color:var(--text);resize:vertical"></textarea>
+          <button type="button" id="save-system-prompt-btn" class="settings-action-btn" style="margin-top:8px"><span class="material-symbols-outlined">save</span><span data-i18n="save">Enregistrer</span></button>
+        </div>
         <p class="settings-help-text" id="txt-account-help">Un code de vérification sera envoyé par e-mail pour les opérations sensibles.</p>
       </section>
       <section class="settings-section settings-card settings-category-panel" data-settings-panel="language" style="display:none">
@@ -1681,6 +1688,8 @@
     Object.entries(moreTranslations).forEach(([lang,values])=>{translations[lang]={...translations[lang],...values};});
     const wizardTranslations={"fr": {"confirmEmail": "Confirmez votre adresse e-mail", "continue": "Continuer", "back": "Retour", "howCalled": "Comment vous appelez-vous ?", "emailMismatch": "Les deux adresses e-mail ne correspondent pas.", "passwordShort": "Le mot de passe doit contenir au moins 8 caractères.", "firstnameRequired": "Veuillez indiquer votre prénom.", "choosePassword": "Choisissez votre mot de passe"}, "en": {"confirmEmail": "Confirm your email address", "continue": "Continue", "back": "Back", "howCalled": "What is your name?", "emailMismatch": "The two email addresses do not match.", "passwordShort": "The password must be at least 8 characters.", "firstnameRequired": "Please enter your first name.", "choosePassword": "Choose your password"}, "pl": {"confirmEmail": "Potwierdź swój adres e-mail", "continue": "Dalej", "back": "Wstecz", "howCalled": "Jak masz na imię?", "emailMismatch": "Oba adresy e-mail nie są takie same.", "passwordShort": "Hasło musi mieć co najmniej 8 znaków.", "firstnameRequired": "Podaj swoje imię.", "choosePassword": "Wybierz hasło"}, "nl": {"confirmEmail": "Bevestig uw e-mailadres", "continue": "Doorgaan", "back": "Terug", "howCalled": "Hoe heet u?", "emailMismatch": "De twee e-mailadressen komen niet overeen.", "passwordShort": "Het wachtwoord moet minstens 8 tekens bevatten.", "firstnameRequired": "Vul uw voornaam in.", "choosePassword": "Kies uw wachtwoord"}, "de": {"confirmEmail": "E-Mail-Adresse bestätigen", "continue": "Weiter", "back": "Zurück", "howCalled": "Wie heißen Sie?", "emailMismatch": "Die beiden E-Mail-Adressen stimmen nicht überein.", "passwordShort": "Das Passwort muss mindestens 8 Zeichen lang sein.", "firstnameRequired": "Bitte geben Sie Ihren Vornamen ein.", "choosePassword": "Wählen Sie Ihr Passwort"}, "es": {"confirmEmail": "Confirma tu dirección de correo", "continue": "Continuar", "back": "Atrás", "howCalled": "¿Cómo te llamas?", "emailMismatch": "Las dos direcciones de correo no coinciden.", "passwordShort": "La contraseña debe tener al menos 8 caracteres.", "firstnameRequired": "Indica tu nombre.", "choosePassword": "Elige tu contraseña"}, "it": {"confirmEmail": "Conferma il tuo indirizzo e-mail", "continue": "Continua", "back": "Indietro", "howCalled": "Come ti chiami?", "emailMismatch": "I due indirizzi e-mail non coincidono.", "passwordShort": "La password deve contenere almeno 8 caratteri.", "firstnameRequired": "Indica il tuo nome.", "choosePassword": "Scegli la tua password"}};
     Object.entries(wizardTranslations).forEach(([lang,values])=>{translations[lang]={...translations[lang],...values};});
+    const otpTranslations={"fr": {"enterCode": "Entrez le code reçu par e-mail", "codeSent": "Un code de vérification vient de vous être envoyé par e-mail.", "resendCode": "Renvoyer le code", "invalidCode": "Code incorrect ou expiré. Veuillez réessayer.", "systemPromptTitle": "Prompt système personnel", "systemPromptDesc": "Ces instructions seront ajoutées au prompt système d'Aluetoo pour vos conversations.", "systemPromptPlaceholder": "Exemple : Répondez toujours brièvement et avec des exemples.", "save": "Enregistrer", "saved": "Enregistré ✓"}, "en": {"enterCode": "Enter the code received by email", "codeSent": "A verification code has just been sent to your email.", "resendCode": "Resend the code", "invalidCode": "Incorrect or expired code. Please try again.", "systemPromptTitle": "Personal system prompt", "systemPromptDesc": "These instructions will be added to Aluetoo's system prompt for your conversations.", "systemPromptPlaceholder": "Example: Always answer briefly with examples.", "save": "Save", "saved": "Saved ✓"}, "pl": {"enterCode": "Wpisz kod otrzymany e-mailem", "codeSent": "Kod weryfikacyjny został wysłany na Twój e-mail.", "resendCode": "Wyślij kod ponownie", "invalidCode": "Nieprawidłowy lub wygasły kod. Spróbuj ponownie.", "systemPromptTitle": "Osobisty prompt systemowy", "systemPromptDesc": "Te instrukcje zostaną dodane do promptu systemowego Aluetoo w Twoich rozmowach.", "systemPromptPlaceholder": "Przykład: Odpowiadaj zawsze krótko i z przykładami.", "save": "Zapisz", "saved": "Zapisano ✓"}, "nl": {"enterCode": "Voer de code in die u per e-mail hebt ontvangen", "codeSent": "Er is een verificatiecode naar uw e-mail gestuurd.", "resendCode": "Code opnieuw versturen", "invalidCode": "Onjuiste of verlopen code. Probeer opnieuw.", "systemPromptTitle": "Persoonlijke systeemprompt", "systemPromptDesc": "Deze instructies worden toegevoegd aan de systeemprompt van Aluetoo voor uw gesprekken.", "systemPromptPlaceholder": "Voorbeeld: Antwoord altijd kort en met voorbeelden.", "save": "Opslaan", "saved": "Opgeslagen ✓"}, "de": {"enterCode": "Geben Sie den per E-Mail erhaltenen Code ein", "codeSent": "Ein Bestätigungscode wurde an Ihre E-Mail gesendet.", "resendCode": "Code erneut senden", "invalidCode": "Falscher oder abgelaufener Code. Bitte erneut versuchen.", "systemPromptTitle": "Persönlicher System-Prompt", "systemPromptDesc": "Diese Anweisungen werden zum System-Prompt von Aluetoo für Ihre Gespräche hinzugefügt.", "systemPromptPlaceholder": "Beispiel: Antworten Sie immer kurz und mit Beispielen.", "save": "Speichern", "saved": "Gespeichert ✓"}, "es": {"enterCode": "Introduce el código recibido por correo", "codeSent": "Se ha enviado un código de verificación a tu correo.", "resendCode": "Reenviar el código", "invalidCode": "Código incorrecto o caducado. Inténtalo de nuevo.", "systemPromptTitle": "Prompt de sistema personal", "systemPromptDesc": "Estas instrucciones se añadirán al prompt de sistema de Aluetoo para tus conversaciones.", "systemPromptPlaceholder": "Ejemplo: Responde siempre brevemente y con ejemplos.", "save": "Guardar", "saved": "Guardado ✓"}, "it": {"enterCode": "Inserisci il codice ricevuto via e-mail", "codeSent": "Un codice di verifica è stato inviato alla tua e-mail.", "resendCode": "Reinvia il codice", "invalidCode": "Codice errato o scaduto. Riprova.", "systemPromptTitle": "Prompt di sistema personale", "systemPromptDesc": "Queste istruzioni saranno aggiunte al prompt di sistema di Aluetoo per le tue conversazioni.", "systemPromptPlaceholder": "Esempio: Rispondi sempre in breve e con esempi.", "save": "Salva", "saved": "Salvato ✓"}};
+    Object.entries(otpTranslations).forEach(([lang,values])=>{translations[lang]={...translations[lang],...values};});
     function t(key) {
       return translations[currentLang][key] || translations.fr[key] || key;
     }
@@ -1698,10 +1707,10 @@
       document.getElementById("auth-firstname").placeholder = t("placeholderFirstname");
       document.getElementById("auth-email").placeholder = t("placeholderEmail");
       const step = Number(document.getElementById("auth-form").dataset.step || 1);
-      document.getElementById("auth-submit-btn").innerText = isSignUp ? (step < 3 ? t("continue") : t("btnSignup")) : t("btnLogin");
+      document.getElementById("auth-submit-btn").innerText = isSignUp ? (step < 4 ? t("continue") : t("btnSignup")) : t("btnLogin");
       document.getElementById("label-password").innerText = isSignUp ? t("choosePassword") : t("labelPassword");
       const ind = document.getElementById("auth-step-indicator");
-      ind.textContent = isSignUp ? step + " / 3" : "";
+      ind.textContent = isSignUp ? step + " / 4" : "";
       document.getElementById("auth-toggle-text").innerText = isSignUp ? t("toggleTextHasAccount") : t("toggleTextNoAccount");
       document.getElementById("auth-toggle-btn").innerText = isSignUp ? t("toggleBtnLogin") : t("toggleBtnCreate");
       document.getElementById("txt-or").innerText = t("or");
@@ -1994,9 +2003,9 @@
         authForm.dataset.mode = isSignUpMode ? "signup" : "login";
         authForm.dataset.step = String(signupStep);
         document.getElementById("email-field").classList.toggle("hidden", isSignUpMode && signupStep !== 1);
-        document.getElementById("confirm-email-field").classList.toggle("hidden", !isSignUpMode);
-        document.getElementById("password-field").classList.toggle("hidden", isSignUpMode && signupStep !== 2);
-        firstnameField.classList.toggle("hidden", !isSignUpMode || signupStep !== 3);
+        document.getElementById("code-field").classList.toggle("hidden", !isSignUpMode || signupStep !== 2);
+        document.getElementById("password-field").classList.toggle("hidden", isSignUpMode && signupStep !== 3);
+        firstnameField.classList.toggle("hidden", !isSignUpMode || signupStep !== 4);
         document.getElementById("forgot-password-btn").classList.toggle("hidden", isSignUpMode);
         document.getElementById("auth-step-back").classList.toggle("hidden", !isSignUpMode || signupStep === 1);
         document.getElementById("auth-step-indicator").classList.toggle("hidden", !isSignUpMode);
@@ -2007,6 +2016,11 @@
         signupStep = 1;
         renderAuthStep();
       };
+      document.getElementById("resend-code-btn").addEventListener("click", async () => {
+        const email = document.getElementById("auth-email").value.trim().toLowerCase();
+        const { error } = await supabaseClient.auth.signInWithOtp({ email, options: { shouldCreateUser: true } });
+        alert(error ? (error.message || t("genericError")) : t("codeSent"));
+      });
       document.getElementById("auth-step-back").addEventListener("click", () => {
         signupStep = Math.max(1, signupStep - 1);
         renderAuthStep();
@@ -2033,15 +2047,34 @@
         const email = document.getElementById("auth-email").value.trim().toLowerCase();
         const password = document.getElementById("auth-password").value;
         if (isSignUpMode && signupStep === 1) {
-          const confirm = document.getElementById("auth-email-confirm").value.trim().toLowerCase();
-          if (!email || email !== confirm) { alert(t("emailMismatch")); return; }
-          signupStep = 2; renderAuthStep();
-          document.getElementById("auth-password").focus();
+          if (!email) { alert(t("emailMismatch")); return; }
+          authButton.disabled = true;
+          try {
+            const { error } = await supabaseClient.auth.signInWithOtp({ email, options: { shouldCreateUser: true } });
+            if (error) throw error;
+            alert(t("codeSent"));
+            signupStep = 2; renderAuthStep();
+            document.getElementById("auth-code").focus();
+          } catch (err) { alert(err.message || t("genericError")); }
+          finally { authButton.disabled = false; }
           return;
         }
         if (isSignUpMode && signupStep === 2) {
+          const code = document.getElementById("auth-code").value.trim();
+          authButton.disabled = true;
+          try {
+            const { data, error } = await supabaseClient.auth.verifyOtp({ email, token: code, type: "email" });
+            if (error || !data.session) throw error || new Error(t("invalidCode"));
+            authSession = data.session;
+            signupStep = 3; renderAuthStep();
+            document.getElementById("auth-password").focus();
+          } catch (err) { alert(t("invalidCode")); }
+          finally { authButton.disabled = false; }
+          return;
+        }
+        if (isSignUpMode && signupStep === 3) {
           if (password.length < 8) { alert(t("passwordShort")); return; }
-          signupStep = 3; renderAuthStep();
+          signupStep = 4; renderAuthStep();
           document.getElementById("auth-firstname").focus();
           return;
         }
@@ -2052,15 +2085,9 @@
         try {
           let result;
           if (isSignUpMode) {
-            const firstname = document.getElementById("auth-firstname").value.trim() || "Utilisateur";
-            result = await supabaseClient.auth.signUp({
-              email,
-              password,
-              options: {
-                data: { display_name: firstname },
-                emailRedirectTo: window.location.origin + window.location.pathname
-              }
-            });
+            const firstname = document.getElementById("auth-firstname").value.trim();
+            result = await supabaseClient.auth.updateUser({ password, data: { display_name: firstname } });
+            if (!result.error) result = { data: { session: authSession, user: result.data.user }, error: null };
           } else {
             result = await supabaseClient.auth.signInWithPassword({ email, password });
           }
@@ -2615,11 +2642,22 @@
           const {data,error}=await supabaseClient.auth.getUser(); if(error) throw error;
           const identities=data.user?.identities||[], googleIdentity=identities.find(identity=>identity.provider==="google");
           status.textContent=googleIdentity?t("connected"):t("notConnected");
+          document.getElementById("custom-system-prompt").value = data.user?.user_metadata?.custom_system_prompt || "";
           // Conserver au moins une autre méthode d’authentification.
           disconnect.disabled=!googleIdentity || identities.length<2;
           disconnect.title=disconnect.disabled&&googleIdentity?"Ajoute une autre méthode de connexion avant de déconnecter Google.":"";
         } catch(error){ console.warn("Vérification du lien Google impossible:",error); }
       }
+      document.getElementById("save-system-prompt-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget; btn.disabled = true;
+        try {
+          const value = document.getElementById("custom-system-prompt").value.trim().slice(0, 1000);
+          const { error } = await supabaseClient.auth.updateUser({ data: { custom_system_prompt: value } });
+          if (error) throw error;
+          alert(t("saved"));
+        } catch (err) { alert(err.message || t("genericError")); }
+        finally { btn.disabled = false; }
+      });
       document.getElementById("settings-btn").addEventListener("click", () => {
         showSettingsCategories(); document.getElementById("settings-screen").classList.add("open");
         closeMobileSidebar();
