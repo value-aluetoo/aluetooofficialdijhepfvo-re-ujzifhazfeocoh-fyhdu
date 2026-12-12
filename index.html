@@ -2242,60 +2242,68 @@
         setAuthMode(!isSignUpMode);
       });
       let lastAuthButton = null;
-      const morphAuth = (fromEl, toEl, done) => {
-        if (!fromEl || !toEl) { done && done(); return; }
-        const from = fromEl.getBoundingClientRect();
+      const makeGhost = (rect, bg, radius) => {
         const ghost = document.createElement("div");
-        const cs = getComputedStyle(fromEl);
-        ghost.style.cssText = `position:fixed;z-index:999;left:${from.left}px;top:${from.top}px;width:${from.width}px;height:${from.height}px;border-radius:${cs.borderRadius};background:${cs.backgroundColor};border:1px solid ${cs.borderColor};pointer-events:none;transition:all .55s cubic-bezier(.22,1,.36,1)`;
+        ghost.style.cssText = `position:fixed;z-index:999;left:${rect.left}px;top:${rect.top}px;width:${rect.width}px;height:${rect.height}px;border-radius:${radius};background:${bg};pointer-events:none;will-change:left,top,width,height;transition:left .6s cubic-bezier(.22,1,.36,1),top .6s cubic-bezier(.22,1,.36,1),width .6s cubic-bezier(.22,1,.36,1),height .6s cubic-bezier(.22,1,.36,1),border-radius .6s cubic-bezier(.22,1,.36,1),opacity .6s ease`;
         document.body.appendChild(ghost);
-        requestAnimationFrame(() => {
-          const to = toEl.getBoundingClientRect();
-          ghost.style.left = to.left + "px";
-          ghost.style.top = to.top + "px";
-          ghost.style.width = to.width + "px";
-          ghost.style.height = to.height + "px";
-          ghost.style.borderRadius = "24px";
-          ghost.style.opacity = "0.25";
-        });
-        setTimeout(() => { ghost.remove(); done && done(); }, 580);
+        return ghost;
+      };
+      const moveGhost = (ghost, rect, radius, opacity) => {
+        ghost.style.left = rect.left + "px";
+        ghost.style.top = rect.top + "px";
+        ghost.style.width = rect.width + "px";
+        ghost.style.height = rect.height + "px";
+        ghost.style.borderRadius = radius;
+        if (opacity !== undefined) ghost.style.opacity = opacity;
       };
       const showAuthForm = (signup, btn) => {
         lastAuthButton = btn || document.getElementById(signup ? "landing-choice-signup" : "landing-choice-login");
+        const pitch = document.querySelector(".alu-landing-pitch");
         const section = document.getElementById("landing-login-section");
-        document.querySelector(".alu-landing-pitch").classList.add("hidden");
+        const from = lastAuthButton.getBoundingClientRect();
+        const cs = getComputedStyle(lastAuthButton);
+        // Mesurer la carte sans l'afficher
         section.classList.remove("hidden");
-        section.style.opacity = "0";
+        section.style.visibility = "hidden";
         setAuthMode(signup);
-        morphAuth(lastAuthButton, section.firstElementChild || section, () => {
-          section.style.transition = "opacity .3s ease";
-          section.style.opacity = "1";
-          document.getElementById("auth-email").focus();
-        });
+        const to = (section.firstElementChild || section).getBoundingClientRect();
+        section.classList.add("hidden");
+        section.style.visibility = "";
+        const ghost = makeGhost(from, cs.backgroundColor, cs.borderRadius);
+        pitch.style.transition = "opacity .35s ease";
+        pitch.style.opacity = "0";
+        requestAnimationFrame(() => requestAnimationFrame(() => moveGhost(ghost, to, "24px", "0.35")));
+        setTimeout(() => {
+          pitch.classList.add("hidden");
+          pitch.style.opacity = "";
+          section.classList.remove("hidden");
+          section.style.opacity = "0";
+          section.style.transition = "opacity .35s ease";
+          requestAnimationFrame(() => { section.style.opacity = "1"; });
+          setTimeout(() => { ghost.remove(); document.getElementById("auth-email").focus(); }, 380);
+        }, 620);
       };
       document.getElementById("landing-choice-login").addEventListener("click", (e) => showAuthForm(false, e.currentTarget));
       document.getElementById("landing-choice-signup").addEventListener("click", (e) => showAuthForm(true, e.currentTarget));
       document.getElementById("auth-back-btn").addEventListener("click", () => {
         const section = document.getElementById("landing-login-section");
-        const card = section.firstElementChild || section;
-        section.classList.add("hidden");
-        document.querySelector(".alu-landing-pitch").classList.remove("hidden");
-        if (lastAuthButton) {
-          const ghostFrom = card.getBoundingClientRect();
-          const ghost = document.createElement("div");
-          ghost.style.cssText = `position:fixed;z-index:999;left:${ghostFrom.left}px;top:${ghostFrom.top}px;width:${ghostFrom.width}px;height:${ghostFrom.height}px;border-radius:24px;background:rgba(128,128,128,.25);pointer-events:none;transition:all .55s cubic-bezier(.22,1,.36,1)`;
-          document.body.appendChild(ghost);
-          requestAnimationFrame(() => {
-            const to = lastAuthButton.getBoundingClientRect();
-            ghost.style.left = to.left + "px";
-            ghost.style.top = to.top + "px";
-            ghost.style.width = to.width + "px";
-            ghost.style.height = to.height + "px";
-            ghost.style.borderRadius = "999px";
-            ghost.style.opacity = "0";
-          });
-          setTimeout(() => ghost.remove(), 580);
-        }
+        const pitch = document.querySelector(".alu-landing-pitch");
+        const from = (section.firstElementChild || section).getBoundingClientRect();
+        section.style.transition = "opacity .3s ease";
+        section.style.opacity = "0";
+        setTimeout(() => {
+          section.classList.add("hidden");
+          section.style.opacity = "";
+          pitch.classList.remove("hidden");
+          pitch.style.opacity = "0";
+          pitch.style.transition = "opacity .4s ease";
+          const ghost = makeGhost(from, "rgba(128,128,128,.3)", "24px");
+          requestAnimationFrame(() => requestAnimationFrame(() => {
+            if (lastAuthButton) moveGhost(ghost, lastAuthButton.getBoundingClientRect(), "999px", "0");
+            pitch.style.opacity = "1";
+          }));
+          setTimeout(() => { ghost.remove(); pitch.style.opacity = ""; }, 650);
+        }, 320);
       });
 
       authForm.addEventListener("submit", async (e) => {
