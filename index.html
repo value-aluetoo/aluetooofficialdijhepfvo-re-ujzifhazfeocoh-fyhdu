@@ -1897,7 +1897,7 @@
         totalUsed += used; totalLimit += cfg.limit;
         html += `<div class="alu-usage-row"><div class="alu-usage-head"><strong>${cfg.name}</strong><span class="alu-usage-pct">${pct}%</span></div><div class="alu-usage-bar"><div class="alu-usage-fill" style="width:${pct}%"></div></div><div class="alu-usage-detail">${used}/${cfg.limit} ${t("usageUsed")} · ${cfg.limit - used + bonus} ${t("usageRemaining")}${bonus ? " · +" + bonus + " " + t("usageBonus") : ""}${resetText(q?.resetAt)}</div></div>`;
       });
-      const sq = serverQuota.search;
+      const sq = serverQuota.search || { used: 0, limit: 3, resetAt: null };
       if (sq) {
         const spct = Math.round(sq.used / sq.limit * 100);
         html += `<div class="alu-usage-row"><div class="alu-usage-head"><strong>${t("usageSearch")}</strong><span class="alu-usage-pct">${spct}%</span></div><div class="alu-usage-bar"><div class="alu-usage-fill" style="width:${spct}%"></div></div><div class="alu-usage-detail">${sq.used}/${sq.limit} ${t("usageUsed")} · ${sq.limit - sq.used} ${t("usageRemaining")}${resetText(sq.resetAt)}</div></div>`;
@@ -3012,7 +3012,7 @@
           };
           const searchUsed = Number(response.headers.get("X-Aluetoo-Search-Used"));
           const searchLimit = Number(response.headers.get("X-Aluetoo-Search-Limit"));
-          if (Number.isFinite(searchUsed) && Number.isFinite(searchLimit)) {
+          if (Number.isFinite(searchUsed) && Number.isFinite(searchLimit) && searchLimit > 0) {
             serverQuota.search = { used: searchUsed, limit: searchLimit, resetAt: response.headers.get("X-Aluetoo-Search-Reset") || null };
           }
           updateLimitCountersDisplay();
