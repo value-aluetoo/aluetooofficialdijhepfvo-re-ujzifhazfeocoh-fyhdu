@@ -517,6 +517,24 @@
     /* Les boutons et l’historique se fondent dans la sidebar, sans pastilles opaques. */
     html.glass-mode .alu-sidebar .alu-nav-item,html.glass-mode .alu-sidebar .alu-new-chat,html.glass-mode .alu-sidebar .alu-history-item-container{background:transparent!important;border-color:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important}
     html.glass-mode .alu-sidebar .alu-nav-item:hover,html.glass-mode .alu-sidebar .alu-new-chat:hover,html.glass-mode .alu-sidebar .alu-history-item-container:hover{background:rgba(255,255,255,.055)!important;border-color:transparent!important}
+    /* Glassmorphism étendu à toute l'interface */
+    html.glass-mode .alu-msg-user .alu-msg-body,
+    html.glass-mode .alu-msg-action,
+    html.glass-mode .alu-source-chip,
+    html.glass-mode .alu-code-toolbar,
+    html.glass-mode .alu-msg-content pre,
+    html.glass-mode .alu-attach-menu,
+    html.glass-mode #attached-file-preview,
+    html.glass-mode #search-history,
+    html.glass-mode .alu-landing-model,
+    html.glass-mode .alu-landing-login > div,
+    html.glass-mode #auth-screen input,
+    html.glass-mode #bonus-modal > div,
+    html.glass-mode #account-security-modal > div,
+    html.glass-mode #settings-screen,
+    html.glass-mode #upcoming-events > div,
+    html.glass-mode #community-announcements > div{background:rgba(30,31,32,var(--glass-alpha))!important;border-color:rgba(255,255,255,.13)!important;backdrop-filter:blur(var(--glass-blur)) saturate(165%)!important;-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(165%)!important}
+    html.glass-mode .alu-msg-assistant .alu-msg-body{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.07);border-radius:24px;padding:14px 16px;backdrop-filter:blur(var(--glass-blur)) saturate(150%);-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(150%)}
     /* ========== MAIN ========== */
     .alu-main {
       position: relative !important;
