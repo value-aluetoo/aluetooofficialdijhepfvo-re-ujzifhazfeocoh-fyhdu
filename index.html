@@ -3332,11 +3332,20 @@
       }
     }
 
-    async function loadSavedConversations() {
+    async function loadSavedConversations(attempt = 0) {
       const listContainer = document.getElementById("history-list");
       if (!currentUser?.id) return;
-      listContainer.replaceChildren();
       try {
+        // Session expirée = liste vide silencieuse : rafraîchir avant de charger.
+        const { data: sessionData } = await supabaseClient.auth.getSession();
+        if (sessionData?.session) {
+          authSession = sessionData.session;
+          const expiresAt = (sessionData.session.expires_at || 0) * 1000;
+          if (expiresAt && expiresAt - Date.now() < 120000) {
+            const { data: refreshed } = await supabaseClient.auth.refreshSession();
+            if (refreshed?.session) authSession = refreshed.session;
+          }
+        }
         const legacyKey = `alu_history_${currentUser.email}`;
         const legacyRaw = localStorage.getItem(legacyKey);
         if (legacyRaw) {
@@ -3369,6 +3378,7 @@
           .order("pinned", { ascending:false })
           .order("updated_at", { ascending:false });
         if (error) throw error;
+        listContainer.replaceChildren();
         const items = data || [];
         window.aluetooConversationCache = items;
         if (!items.length) {
@@ -3448,10 +3458,17 @@
         });
       } catch (error) {
         console.error("Chargement des conversations Supabase impossible:", error);
-        const message = document.createElement("div");
-        message.className = "alu-history-empty";
-        message.textContent = "Impossible de charger les conversations.";
-        listContainer.appendChild(message);
+        if (attempt < 3) {
+          setTimeout(() => loadSavedConversations(attempt + 1), 1500 * (attempt + 1));
+          return;
+        }
+        if (!listContainer.children.length) {
+          const message = document.createElement("button");
+          message.className = "alu-history-empty";
+          message.textContent = "Impossible de charger les conversations. Touchez pour réessayer.";
+          message.addEventListener("click", () => loadSavedConversations());
+          listContainer.appendChild(message);
+        }
       }
     }
 
