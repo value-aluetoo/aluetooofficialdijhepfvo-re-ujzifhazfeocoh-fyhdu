@@ -107,8 +107,8 @@
     .alu-app.sidebar-collapsed .alu-user-row { justify-content: center; flex-wrap: wrap; gap: 6px; }
     .alu-app.sidebar-collapsed .alu-user-row .alu-avatar { margin: 0 auto 4px; }
     .alu-app.sidebar-collapsed .alu-sidebar-top { justify-content: center; }
-    .alu-sidebar-toggle { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; flex-shrink: 0; border-radius: 999px; background: #2a2b2d; border: 1px solid rgba(255,255,255,.12); box-shadow: 0 4px 16px rgba(0,0,0,.35); color: var(--text-soft); transition: background 180ms ease, transform 320ms ease; }
-    .alu-sidebar-toggle:hover { background: #343638; color: var(--text); }
+    .alu-sidebar-toggle { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; flex-shrink: 0; border-radius: 999px; background: rgba(255,255,255,.08); backdrop-filter: blur(14px) saturate(160%); -webkit-backdrop-filter: blur(14px) saturate(160%); border: 1px solid rgba(255,255,255,.16); box-shadow: 0 4px 16px rgba(0,0,0,.25); color: var(--text-soft); transition: background 180ms ease, transform 320ms ease; }
+    .alu-sidebar-toggle:hover { background: rgba(255,255,255,.14); color: var(--text); }
     .alu-app.sidebar-collapsed .alu-sidebar-toggle { transform: rotate(180deg); }
     /* ========== SIDEBAR ========== */
     .alu-sidebar {
@@ -508,7 +508,7 @@
     .settings-switch input:checked+.settings-switch-track:after{transform:translateX(20px);background:#171819}
     html.glass-mode{--glass-blur:18px;--glass-alpha:.82}
     /* Transparence uniforme sur les principales surfaces de l’interface. */
-    html.glass-mode .alu-sidebar,html.glass-mode .alu-topbar,html.glass-mode .alu-composer,html.glass-mode .alu-model-pill,html.glass-mode .alu-model-menu-bottom,html.glass-mode .settings-card,html.glass-mode .settings-category-tile,html.glass-mode .alu-history-item-container,html.glass-mode .alu-user-block{background:rgba(30,31,32,var(--glass-alpha))!important;border-color:rgba(255,255,255,.13)!important;backdrop-filter:blur(var(--glass-blur)) saturate(165%)!important;-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(165%)!important}
+    html.glass-mode .alu-sidebar,html.glass-mode .alu-composer,html.glass-mode .alu-model-pill,html.glass-mode .alu-model-menu-bottom,html.glass-mode .settings-card,html.glass-mode .settings-category-tile,html.glass-mode .alu-history-item-container,html.glass-mode .alu-user-block{background:rgba(30,31,32,var(--glass-alpha))!important;border-color:rgba(255,255,255,.13)!important;backdrop-filter:blur(var(--glass-blur)) saturate(165%)!important;-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(165%)!important}
     /* Les boutons et l’historique se fondent dans la sidebar, sans pastilles opaques. */
     html.glass-mode .alu-sidebar .alu-nav-item,html.glass-mode .alu-sidebar .alu-new-chat,html.glass-mode .alu-sidebar .alu-history-item-container{background:transparent!important;border-color:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important}
     html.glass-mode .alu-sidebar .alu-nav-item:hover,html.glass-mode .alu-sidebar .alu-new-chat:hover,html.glass-mode .alu-sidebar .alu-history-item-container:hover{background:rgba(255,255,255,.055)!important;border-color:transparent!important}
@@ -527,16 +527,17 @@
       right: 0 !important;
       height: 60px !important;
       z-index: 30 !important;
-      background: #1e1f20 !important;
+      background: transparent !important;
       backdrop-filter: none !important;
       -webkit-backdrop-filter: none !important;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
-      border-radius: 0 0 32px 32px;
+      border-bottom: none !important;
+      pointer-events: none;
       display: flex;
       align-items: center;
       justify-content: space-between;
       padding: 0 14px;
     }
+    .alu-topbar-left, .alu-topbar-right { pointer-events: auto; }
     .alu-topbar-left {
       display: flex;
       align-items: center;
@@ -553,8 +554,11 @@
       gap: 8px;
       padding: 11px 16px;
       border-radius: 999px;
-      border: 1px solid rgba(255,255,255,.18);
-      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.16);
+      background: rgba(255,255,255,.08);
+      backdrop-filter: blur(14px) saturate(160%);
+      -webkit-backdrop-filter: blur(14px) saturate(160%);
+      box-shadow: 0 4px 16px rgba(0,0,0,.25);
       color: #f4f6fb;
       font-weight: 500;
       font-size: 0.9rem;
@@ -562,7 +566,7 @@
     }
     .alu-support-btn:hover {
       transform: translateY(-1px);
-      background: rgba(255,255,255,.13);
+      background: rgba(255,255,255,.14);
     }
     .alu-upgrade-btn {
       display: flex;
