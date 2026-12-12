@@ -9,6 +9,6 @@
   "background_color": "#131314",
   "theme_color": "#131314",
   "icons": [
-    { "src": "./aluetoo.ico", "sizes": "128x128", "type": "image/png", "purpose": "any" }
+    { "src": "https://res.cloudinary.com/cgxeymyr/image/upload/v1797097964/d07a889d-5c77-4516-a38f-d92d8e13356d-1.ico", "sizes": "128x128", "type": "image/png", "purpose": "any" }
   ]
 }
