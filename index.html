@@ -2250,6 +2250,8 @@
         ghost.textContent = btn.textContent;
         ghost.style.cssText = `position:fixed;z-index:999;display:grid;place-items:center;left:${from.left}px;top:${from.top}px;width:${from.width}px;height:${from.height}px;border-radius:${cs.borderRadius};background:${cs.backgroundColor};color:${cs.color};font:${cs.font};font-weight:${cs.fontWeight};pointer-events:none;will-change:left,top,width,height;transition:left .65s cubic-bezier(.22,1,.36,1),top .65s cubic-bezier(.22,1,.36,1),width .65s cubic-bezier(.22,1,.36,1),height .65s cubic-bezier(.22,1,.36,1),border-radius .65s cubic-bezier(.22,1,.36,1)`;
         document.body.appendChild(ghost);
+        btn.style.visibility = "hidden";
+        target.style.visibility = "hidden";
         requestAnimationFrame(() => requestAnimationFrame(() => {
           ghost.style.left = to.left + "px";
           ghost.style.top = to.top + "px";
@@ -2257,36 +2259,51 @@
           ghost.style.height = to.height + "px";
           ghost.style.borderRadius = getComputedStyle(target).borderRadius;
         }));
-        setTimeout(() => { ghost.remove(); done && done(); }, 680);
+        setTimeout(() => {
+          ghost.remove();
+          btn.style.visibility = "";
+          target.style.visibility = "";
+          done && done();
+        }, 680);
       };
       const showAuthForm = (signup, btn) => {
         lastAuthButton = btn || document.getElementById(signup ? "landing-choice-signup" : "landing-choice-login");
         const pitch = document.querySelector(".alu-landing-pitch");
         const section = document.getElementById("landing-login-section");
-        section.classList.remove("hidden");
-        section.style.visibility = "hidden";
-        setAuthMode(signup);
         const submit = document.getElementById("auth-submit-btn");
-        pitch.style.transition = "opacity .4s ease";
-        pitch.style.opacity = "0";
-        morphButton(lastAuthButton, submit, () => {
-          pitch.classList.add("hidden");
-          pitch.style.opacity = "";
-          section.style.visibility = "";
-          section.style.opacity = "0";
-          section.style.transition = "opacity .3s ease";
-          requestAnimationFrame(() => { section.style.opacity = "1"; });
-          document.getElementById("auth-email").focus();
-        });
-        // Le formulaire apparaît autour du bouton pendant son trajet
+        // Position finale d'abord : présentation cachée, formulaire invisible
+        pitch.classList.add("hidden");
+        section.classList.remove("hidden");
+        section.style.opacity = "0";
+        setAuthMode(signup);
+        // Le bouton de départ doit être mesuré à sa place d'origine :
+        // on le remesure via un fantôme fixe, donc on réaffiche brièvement la présentation
+        section.classList.add("hidden");
+        pitch.classList.remove("hidden");
+        const fromRect = lastAuthButton.getBoundingClientRect();
+        pitch.classList.add("hidden");
+        section.classList.remove("hidden");
+        section.style.transition = "opacity .5s ease .15s";
+        requestAnimationFrame(() => { section.style.opacity = "1"; });
+        const cs = getComputedStyle(lastAuthButton);
+        const to = submit.getBoundingClientRect();
+        const ghost = document.createElement("div");
+        ghost.textContent = lastAuthButton.textContent;
+        ghost.style.cssText = `position:fixed;z-index:999;display:grid;place-items:center;left:${fromRect.left}px;top:${fromRect.top}px;width:${fromRect.width}px;height:${fromRect.height}px;border-radius:${cs.borderRadius};background:${cs.backgroundColor};color:${cs.color};font:${cs.font};font-weight:${cs.fontWeight};pointer-events:none;will-change:left,top,width,height;transition:left .65s cubic-bezier(.22,1,.36,1),top .65s cubic-bezier(.22,1,.36,1),width .65s cubic-bezier(.22,1,.36,1),height .65s cubic-bezier(.22,1,.36,1),border-radius .65s cubic-bezier(.22,1,.36,1)`;
+        document.body.appendChild(ghost);
+        submit.style.visibility = "hidden";
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          ghost.style.left = to.left + "px";
+          ghost.style.top = to.top + "px";
+          ghost.style.width = to.width + "px";
+          ghost.style.height = to.height + "px";
+          ghost.style.borderRadius = getComputedStyle(submit).borderRadius;
+        }));
         setTimeout(() => {
-          pitch.classList.add("hidden");
-          pitch.style.opacity = "";
-          section.style.visibility = "";
-          section.style.opacity = "0";
-          section.style.transition = "opacity .45s ease";
-          requestAnimationFrame(() => { section.style.opacity = "1"; });
-        }, 180);
+          ghost.remove();
+          submit.style.visibility = "";
+          document.getElementById("auth-email").focus();
+        }, 680);
       };
       document.getElementById("landing-choice-login").addEventListener("click", (e) => showAuthForm(false, e.currentTarget));
       document.getElementById("landing-choice-signup").addEventListener("click", (e) => showAuthForm(true, e.currentTarget));
@@ -2294,17 +2311,33 @@
         const section = document.getElementById("landing-login-section");
         const pitch = document.querySelector(".alu-landing-pitch");
         const submit = document.getElementById("auth-submit-btn");
-        section.style.transition = "opacity .35s ease";
-        section.style.opacity = "0";
-        setTimeout(() => {
-          section.classList.add("hidden");
-          section.style.opacity = "";
-          pitch.classList.remove("hidden");
-          pitch.style.opacity = "0";
-          pitch.style.transition = "opacity .45s ease";
-          requestAnimationFrame(() => { pitch.style.opacity = "1"; });
-          if (lastAuthButton) morphButton(submit, lastAuthButton, () => { pitch.style.opacity = ""; });
-        }, 360);
+        const fromRect = submit.getBoundingClientRect();
+        section.classList.add("hidden");
+        pitch.classList.remove("hidden");
+        pitch.style.opacity = "0";
+        pitch.style.transition = "opacity .5s ease .15s";
+        requestAnimationFrame(() => { pitch.style.opacity = "1"; });
+        if (lastAuthButton) {
+          const to = lastAuthButton.getBoundingClientRect();
+          const cs = getComputedStyle(submit);
+          const ghost = document.createElement("div");
+          ghost.textContent = lastAuthButton.textContent;
+          ghost.style.cssText = `position:fixed;z-index:999;display:grid;place-items:center;left:${fromRect.left}px;top:${fromRect.top}px;width:${fromRect.width}px;height:${fromRect.height}px;border-radius:${cs.borderRadius};background:${cs.backgroundColor};color:${cs.color};font:${cs.font};font-weight:${cs.fontWeight};pointer-events:none;will-change:left,top,width,height;transition:left .65s cubic-bezier(.22,1,.36,1),top .65s cubic-bezier(.22,1,.36,1),width .65s cubic-bezier(.22,1,.36,1),height .65s cubic-bezier(.22,1,.36,1),border-radius .65s cubic-bezier(.22,1,.36,1)`;
+          document.body.appendChild(ghost);
+          lastAuthButton.style.visibility = "hidden";
+          requestAnimationFrame(() => requestAnimationFrame(() => {
+            ghost.style.left = to.left + "px";
+            ghost.style.top = to.top + "px";
+            ghost.style.width = to.width + "px";
+            ghost.style.height = to.height + "px";
+            ghost.style.borderRadius = getComputedStyle(lastAuthButton).borderRadius;
+          }));
+          setTimeout(() => {
+            ghost.remove();
+            lastAuthButton.style.visibility = "";
+            pitch.style.opacity = "";
+          }, 680);
+        }
       });
 
       authForm.addEventListener("submit", async (e) => {
