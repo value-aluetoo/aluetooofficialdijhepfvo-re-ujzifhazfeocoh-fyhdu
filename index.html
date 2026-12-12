@@ -1205,13 +1205,13 @@
       <section class="alu-landing-pitch">
         <img class="alu-landing-logo" src="./aluetoo.ico?v=4" alt="Aluetoo">
         <h1 class="alu-landing-title">Aluetoo AI</h1>
-        <p class="alu-landing-sub">L'assistant virtuel du projet Aluetoo, créé par Léo. Pose tes questions, joins tes documents, recherche sur le Web — en 7 langues.</p>
+        <p class="alu-landing-sub" data-i18n="landingTagline">L'assistant virtuel du projet Aluetoo, créé par Léo. Pose tes questions, joins tes documents, recherche sur le Web — en 7 langues.</p>
         <div class="alu-landing-models">
-          <div class="alu-landing-model"><strong>Oxygen</strong><span>Rapide, pour tous les jours</span><em>20 messages / jour</em></div>
-          <div class="alu-landing-model"><strong>Argon</strong><span>Équilibré, réponses plus approfondies</span><em>10 messages / jour</em></div>
-          <div class="alu-landing-model"><strong>Calcite</strong><span>Le plus puissant, questions complexes et code</span><em>5 messages / jour</em></div>
+          <div class="alu-landing-model"><strong>Oxygen</strong><span>Rapide, pour tous les jours</span><em data-count="20">20 messages / jour</em></div>
+          <div class="alu-landing-model"><strong>Argon</strong><span>Équilibré, réponses plus approfondies</span><em data-count="10">10 messages / jour</em></div>
+          <div class="alu-landing-model"><strong>Calcite</strong><span>Le plus puissant, questions complexes et code</span><em data-count="5">5 messages / jour</em></div>
         </div>
-        <p class="alu-landing-sub" style="font-size:.9rem">Gratuit pour commencer. Une formule supérieure et les dons arrivent bientôt pour soutenir le projet.</p>
+        <p class="alu-landing-sub" style="font-size:.9rem" data-i18n="landingFree">Gratuit pour commencer. Une formule supérieure et les dons arrivent bientôt pour soutenir le projet.</p>
         <div class="alu-landing-choice">
           <button type="button" id="landing-choice-login">Se connecter</button>
           <button type="button" id="landing-choice-signup">Créer un compte</button>
@@ -1219,7 +1219,7 @@
       </section>
       <section class="alu-landing-login hidden" id="landing-login-section">
     <div class="bg-[#1e1f20] border border-[#303133] p-8 rounded-3xl w-full max-w-md shadow-2xl">
-      <button type="button" id="auth-back-btn" class="text-xs underline mb-4" style="color:var(--accent)">← Retour à la présentation</button>
+      <button type="button" id="auth-back-btn" data-i18n="backPresentation" class="text-xs underline mb-4" style="color:var(--accent)">← Retour à la présentation</button>
       <div class="flex items-center gap-2 mb-6 justify-center">
         <span class="text-2xl font-semibold" style="color: var(--accent);">✦</span>
         <h2 class="text-2xl font-medium tracking-tight" id="auth-title">Connexion à Aluetoo</h2>
@@ -1236,7 +1236,7 @@
         <div>
           <label class="block text-xs text-[#9aa0a6] mb-1 font-medium" id="label-password">Mot de passe</label>
           <input type="password" id="auth-password" required class="w-full bg-[#131314] border border-[#303133] rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-[var(--accent)]" placeholder="••••••••">
-          <button type="button" id="forgot-password-btn" class="text-xs underline mt-2" style="color:var(--accent)">Mot de passe oublié ?</button>
+          <button type="button" id="forgot-password-btn" data-i18n="forgotPassword" class="text-xs underline mt-2" style="color:var(--accent)">Mot de passe oublié ?</button>
         </div>
         <button type="submit" id="auth-submit-btn" class="w-full rounded-xl py-3 text-sm font-medium transition mt-2" style="background: var(--accent-strong); color: #0d0e0f;">
           Se connecter
@@ -1322,14 +1322,14 @@
     <main class="alu-main">
       <div class="alu-topbar">
         <div class="alu-topbar-left">
-          <button class="alu-sidebar-toggle" id="mobile-sidebar-toggle" type="button" title="Afficher ou réduire le menu" aria-label="Afficher ou réduire le menu" aria-expanded="true">
+          <button class="alu-sidebar-toggle" id="mobile-sidebar-toggle" type="button" data-i18n-title="toggleMenu" title="Afficher ou réduire le menu" aria-label="Afficher ou réduire le menu" aria-expanded="true">
             <span class="material-symbols-outlined" style="font-size: 24px;">menu_open</span>
           </button>
         </div>
         <div class="alu-topbar-right">
-          <button class="alu-support-btn" id="support-aluetoo-btn" type="button" aria-label="Soutenir Aluetoo">
+          <button class="alu-support-btn" id="support-aluetoo-btn" type="button" data-i18n-title="support" aria-label="Soutenir Aluetoo">
             <span class="material-symbols-outlined" style="font-size: 18px;">volunteer_activism</span>
-            <span>Soutenir Aluetoo</span>
+            <span data-i18n="support">Soutenir Aluetoo</span>
           </button>
           <button class="alu-upgrade-btn" id="upgrade-btn">
             <span class="material-symbols-outlined" style="font-size: 18px;">auto_awesome</span>
@@ -1359,12 +1359,12 @@
             <div class="alu-composer-tools-left">
               <input type="file" id="real-file-input" class="hidden">
               <div class="relative">
-                <button class="alu-tool-btn alu-attach-btn" id="attach-btn" type="button" title="Joindre un fichier" aria-label="Joindre un fichier">
+                <button class="alu-tool-btn alu-attach-btn" id="attach-btn" type="button" data-i18n-title="attachFile" title="Joindre un fichier" aria-label="Joindre un fichier">
                   <span class="material-symbols-outlined">add</span>
                 </button>
                 <div id="attach-menu" class="alu-attach-menu hidden">
-                  <button type="button" data-attach="document"><span class="material-symbols-outlined">description</span>Document (PDF, texte, code)</button>
-                  <button type="button" data-attach="image"><span class="material-symbols-outlined">image</span>Image (texte lu par OCR)</button>
+                  <button type="button" data-attach="document"><span class="material-symbols-outlined">description</span><span data-i18n="attachDoc">Document (PDF, texte, code)</span></button>
+                  <button type="button" data-attach="image"><span class="material-symbols-outlined">image</span><span data-i18n="attachImage">Image (texte lu par OCR)</span></button>
                 </div>
               </div>
               <button class="alu-tool-btn" id="image-btn">
@@ -1461,24 +1461,24 @@
    <!-- ACCOUNT SECURITY MODAL -->
   <div id="account-security-modal" class="fixed inset-0 bg-black/75 flex items-center justify-center p-4 hidden" style="z-index:120">
     <div class="bg-[#1e1f20] border border-[#45464a] p-6 rounded-2xl w-full max-w-md shadow-2xl">
-      <h3 id="account-modal-title" class="text-lg font-semibold mb-2">Sécurité du compte</h3>
+      <h3 id="account-modal-title" data-i18n="securityTitle" class="text-lg font-semibold mb-2">Sécurité du compte</h3>
       <p id="account-modal-description" class="text-sm text-[#aeb2b8] mb-4">Vérifiez votre adresse e-mail.</p>
-      <label class="block text-xs text-[#9aa0a6] mb-1">Adresse e-mail</label>
+      <label class="block text-xs text-[#9aa0a6] mb-1" data-i18n="accountEmail">Adresse e-mail</label>
       <input id="account-modal-email" type="email" autocomplete="email" class="w-full bg-[#131314] border border-[#45464a] rounded-xl px-4 py-3 text-sm mb-3" />
-      <button id="account-send-code-btn" type="button" class="w-full rounded-xl py-3 text-sm font-medium mb-3" style="background:var(--accent-strong);color:#0d0e0f">Envoyer le code</button>
+      <button id="account-send-code-btn" data-i18n="sendCode" type="button" class="w-full rounded-xl py-3 text-sm font-medium mb-3" style="background:var(--accent-strong);color:#0d0e0f">Envoyer le code</button>
       <div id="account-code-step" class="hidden">
-        <label class="block text-xs text-[#9aa0a6] mb-1">Code reçu par e-mail</label>
-        <input id="account-modal-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="8" class="w-full bg-[#131314] border border-[#45464a] rounded-xl px-4 py-3 text-sm mb-3" placeholder="Code de vérification" />
-        <button id="account-verify-code-btn" type="button" class="w-full rounded-xl py-3 text-sm font-medium mb-3" style="background:var(--accent-strong);color:#0d0e0f">Vérifier le code</button>
+        <label class="block text-xs text-[#9aa0a6] mb-1" data-i18n="codeByEmail">Code reçu par e-mail</label>
+        <input id="account-modal-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="8" class="w-full bg-[#131314] border border-[#45464a] rounded-xl px-4 py-3 text-sm mb-3" data-i18n-placeholder="codePlaceholder" placeholder="Code de vérification" />
+        <button id="account-verify-code-btn" data-i18n="verifyCode" type="button" class="w-full rounded-xl py-3 text-sm font-medium mb-3" style="background:var(--accent-strong);color:#0d0e0f">Vérifier le code</button>
       </div>
       <div id="account-password-step" class="hidden">
-        <label class="block text-xs text-[#9aa0a6] mb-1">Nouveau mot de passe</label>
-        <input id="account-new-password" type="password" autocomplete="new-password" minlength="8" class="w-full bg-[#131314] border border-[#45464a] rounded-xl px-4 py-3 text-sm mb-3" placeholder="8 caractères minimum" />
-        <label class="block text-xs text-[#9aa0a6] mb-1">Confirmer le mot de passe</label>
-        <input id="account-confirm-password" type="password" autocomplete="new-password" minlength="8" class="w-full bg-[#131314] border border-[#45464a] rounded-xl px-4 py-3 text-sm mb-3" placeholder="Répétez le mot de passe" />
-        <button id="account-save-password-btn" type="button" class="w-full rounded-xl py-3 text-sm font-medium mb-3" style="background:var(--accent-strong);color:#0d0e0f">Enregistrer le nouveau mot de passe</button>
+        <label class="block text-xs text-[#9aa0a6] mb-1" data-i18n="newPassword">Nouveau mot de passe</label>
+        <input id="account-new-password" type="password" autocomplete="new-password" minlength="8" class="w-full bg-[#131314] border border-[#45464a] rounded-xl px-4 py-3 text-sm mb-3" data-i18n-placeholder="min8" placeholder="8 caractères minimum" />
+        <label class="block text-xs text-[#9aa0a6] mb-1" data-i18n="confirmPassword">Confirmer le mot de passe</label>
+        <input id="account-confirm-password" type="password" autocomplete="new-password" minlength="8" class="w-full bg-[#131314] border border-[#45464a] rounded-xl px-4 py-3 text-sm mb-3" data-i18n-placeholder="repeatPassword" placeholder="Répétez le mot de passe" />
+        <button id="account-save-password-btn" data-i18n="savePassword" type="button" class="w-full rounded-xl py-3 text-sm font-medium mb-3" style="background:var(--accent-strong);color:#0d0e0f">Enregistrer le nouveau mot de passe</button>
       </div>
-      <button id="account-modal-cancel-btn" type="button" class="w-full text-sm text-[#aeb2b8] py-2">Annuler</button>
+      <button id="account-modal-cancel-btn" data-i18n="cancel" type="button" class="w-full text-sm text-[#aeb2b8] py-2">Annuler</button>
     </div>
   </div>
 
@@ -1652,6 +1652,9 @@
       it:{appearanceSection:"Aspetto",appearanceDescription:"Trasparenza ed effetto vetro smerigliato",appearancePanelTitle:"Modalità trasparenza",appearancePanelDescription:"Attiva un effetto glassmorphism sull’interfaccia",glassToggleTitle:"Effetto glassmorphism",glassToggleDescription:"Rende i pannelli traslucidi e sfocati",pin:"Fissa",delete:"Elimina",modelOxygenDesc:"Veloce, per ogni giorno",modelArgonDesc:"Equilibrato, risposte più approfondite",modelCalciteDesc:"Il più potente, domande complesse e codice"}
     };
     Object.entries(uiTranslations).forEach(([lang,values])=>{translations[lang]={...(translations[lang]||{}),...values};});
+    Object.entries(uiTranslations).forEach(([lang,values])=>{translations[lang]={...translations[lang],...values};});
+    const moreTranslations={"fr": {"landingTagline": "L'assistant virtuel du projet Aluetoo, créé par Léo. Pose tes questions, joins tes documents, recherche sur le Web — en 7 langues.", "landingFree": "Gratuit pour commencer. Une formule supérieure et les dons arrivent bientôt pour soutenir le projet.", "perDay": "messages / jour", "backPresentation": "← Retour à la présentation", "forgotPassword": "Mot de passe oublié ?", "support": "Soutenir Aluetoo", "attachFile": "Joindre un fichier", "attachDoc": "Document (PDF, texte, code)", "attachImage": "Image (texte lu par OCR)", "editMsg": "Modifier ce message", "regenMsg": "Régénérer la réponse (compte pour un message)", "copyMsg": "Copier ce message", "securityTitle": "Sécurité du compte", "securityDesc": "Vérifiez votre adresse e-mail.", "codeByEmail": "Code reçu par e-mail", "sendCode": "Envoyer le code", "verifyCode": "Vérifier le code", "newPassword": "Nouveau mot de passe", "confirmPassword": "Confirmer le mot de passe", "savePassword": "Enregistrer le nouveau mot de passe", "cancel": "Annuler", "codePlaceholder": "Code de vérification", "min8": "8 caractères minimum", "repeatPassword": "Répétez le mot de passe", "toggleMenu": "Afficher ou réduire le menu", "fileTooBig": "Fichier trop volumineux (15 Mo maximum).", "fileUnreadable": "Impossible de lire ce fichier.", "readingFile": "Lecture du fichier…", "quotaNotCounted": "Ton message n'a pas été décompté de ton quota.", "accountCreated": "Compte créé. Vérifiez votre boîte e-mail pour confirmer votre adresse, puis connectez-vous.", "genericError": "Une erreur est survenue."}, "en": {"landingTagline": "The virtual assistant of the Aluetoo project, created by Léo. Ask questions, attach documents, search the Web — in 7 languages.", "landingFree": "Free to start. A premium plan and donations are coming soon to support the project.", "perDay": "messages / day", "backPresentation": "← Back to presentation", "forgotPassword": "Forgot your password?", "support": "Support Aluetoo", "attachFile": "Attach a file", "attachDoc": "Document (PDF, text, code)", "attachImage": "Image (text read by OCR)", "editMsg": "Edit this message", "regenMsg": "Regenerate the answer (counts as one message)", "copyMsg": "Copy this message", "securityTitle": "Account security", "securityDesc": "Verify your email address.", "codeByEmail": "Code received by email", "sendCode": "Send the code", "verifyCode": "Verify the code", "newPassword": "New password", "confirmPassword": "Confirm password", "savePassword": "Save the new password", "cancel": "Cancel", "codePlaceholder": "Verification code", "min8": "8 characters minimum", "repeatPassword": "Repeat the password", "toggleMenu": "Show or hide the menu", "fileTooBig": "File too large (15 MB maximum).", "fileUnreadable": "Could not read this file.", "readingFile": "Reading file…", "quotaNotCounted": "Your message was not deducted from your quota.", "accountCreated": "Account created. Check your inbox to confirm your address, then sign in.", "genericError": "Something went wrong."}, "pl": {"landingTagline": "Wirtualny asystent projektu Aluetoo, stworzony przez Léo. Zadawaj pytania, dołączaj dokumenty, wyszukuj w sieci — w 7 językach.", "landingFree": "Na początek za darmo. Wyższy plan i darowizny pojawią się wkrótce, aby wesprzeć projekt.", "perDay": "wiadomości / dzień", "backPresentation": "← Powrót do prezentacji", "forgotPassword": "Nie pamiętasz hasła?", "support": "Wesprzyj Aluetoo", "attachFile": "Dołącz plik", "attachDoc": "Dokument (PDF, tekst, kod)", "attachImage": "Obraz (tekst odczytany przez OCR)", "editMsg": "Edytuj tę wiadomość", "regenMsg": "Wygeneruj odpowiedź ponownie (liczy się jako jedna wiadomość)", "copyMsg": "Kopiuj tę wiadomość", "securityTitle": "Bezpieczeństwo konta", "securityDesc": "Zweryfikuj swój adres e-mail.", "codeByEmail": "Kod otrzymany e-mailem", "sendCode": "Wyślij kod", "verifyCode": "Zweryfikuj kod", "newPassword": "Nowe hasło", "confirmPassword": "Potwierdź hasło", "savePassword": "Zapisz nowe hasło", "cancel": "Anuluj", "codePlaceholder": "Kod weryfikacyjny", "min8": "Minimum 8 znaków", "repeatPassword": "Powtórz hasło", "toggleMenu": "Pokaż lub ukryj menu", "fileTooBig": "Plik jest za duży (maks. 15 MB).", "fileUnreadable": "Nie można odczytać tego pliku.", "readingFile": "Odczytywanie pliku…", "quotaNotCounted": "Twoja wiadomość nie została odliczona z limitu.", "accountCreated": "Konto utworzone. Sprawdź skrzynkę e-mail, aby potwierdzić adres, a następnie zaloguj się.", "genericError": "Wystąpił błąd."}, "nl": {"landingTagline": "De virtuele assistent van het Aluetoo-project, gemaakt door Léo. Stel vragen, voeg documenten toe, zoek op het web — in 7 talen.", "landingFree": "Gratis om te beginnen. Een hoger abonnement en donaties komen binnenkort om het project te steunen.", "perDay": "berichten / dag", "backPresentation": "← Terug naar de presentatie", "forgotPassword": "Wachtwoord vergeten?", "support": "Steun Aluetoo", "attachFile": "Bestand toevoegen", "attachDoc": "Document (PDF, tekst, code)", "attachImage": "Afbeelding (tekst gelezen via OCR)", "editMsg": "Dit bericht bewerken", "regenMsg": "Antwoord opnieuw genereren (telt als één bericht)", "copyMsg": "Dit bericht kopiëren", "securityTitle": "Accountbeveiliging", "securityDesc": "Verifieer uw e-mailadres.", "codeByEmail": "Code ontvangen per e-mail", "sendCode": "Code versturen", "verifyCode": "Code verifiëren", "newPassword": "Nieuw wachtwoord", "confirmPassword": "Wachtwoord bevestigen", "savePassword": "Nieuw wachtwoord opslaan", "cancel": "Annuleren", "codePlaceholder": "Verificatiecode", "min8": "Minimaal 8 tekens", "repeatPassword": "Herhaal het wachtwoord", "toggleMenu": "Menu tonen of verbergen", "fileTooBig": "Bestand te groot (max. 15 MB).", "fileUnreadable": "Dit bestand kan niet worden gelezen.", "readingFile": "Bestand lezen…", "quotaNotCounted": "Uw bericht is niet van uw quotum afgetrokken.", "accountCreated": "Account gemaakt. Controleer uw inbox om uw adres te bevestigen en log daarna in.", "genericError": "Er is een fout opgetreden."}, "de": {"landingTagline": "Der virtuelle Assistent des Aluetoo-Projekts, erstellt von Léo. Stellen Sie Fragen, hängen Sie Dokumente an, suchen Sie im Web — in 7 Sprachen.", "landingFree": "Kostenlos zum Start. Ein höherer Tarif und Spenden kommen bald, um das Projekt zu unterstützen.", "perDay": "Nachrichten / Tag", "backPresentation": "← Zurück zur Präsentation", "forgotPassword": "Passwort vergessen?", "support": "Aluetoo unterstützen", "attachFile": "Datei anhängen", "attachDoc": "Dokument (PDF, Text, Code)", "attachImage": "Bild (Text per OCR gelesen)", "editMsg": "Diese Nachricht bearbeiten", "regenMsg": "Antwort neu generieren (zählt als eine Nachricht)", "copyMsg": "Diese Nachricht kopieren", "securityTitle": "Kontosicherheit", "securityDesc": "Bestätigen Sie Ihre E-Mail-Adresse.", "codeByEmail": "Per E-Mail erhaltener Code", "sendCode": "Code senden", "verifyCode": "Code prüfen", "newPassword": "Neues Passwort", "confirmPassword": "Passwort bestätigen", "savePassword": "Neues Passwort speichern", "cancel": "Abbrechen", "codePlaceholder": "Bestätigungscode", "min8": "Mindestens 8 Zeichen", "repeatPassword": "Passwort wiederholen", "toggleMenu": "Menü anzeigen oder ausblenden", "fileTooBig": "Datei zu groß (max. 15 MB).", "fileUnreadable": "Diese Datei kann nicht gelesen werden.", "readingFile": "Datei wird gelesen…", "quotaNotCounted": "Ihre Nachricht wurde nicht von Ihrem Kontingent abgezogen.", "accountCreated": "Konto erstellt. Prüfen Sie Ihr Postfach, um Ihre Adresse zu bestätigen, und melden Sie sich dann an.", "genericError": "Ein Fehler ist aufgetreten."}, "es": {"landingTagline": "El asistente virtual del proyecto Aluetoo, creado por Léo. Haz preguntas, adjunta documentos, busca en la Web — en 7 idiomas.", "landingFree": "Gratis para empezar. Un plan superior y las donaciones llegarán pronto para apoyar el proyecto.", "perDay": "mensajes / día", "backPresentation": "← Volver a la presentación", "forgotPassword": "¿Olvidaste tu contraseña?", "support": "Apoyar a Aluetoo", "attachFile": "Adjuntar un archivo", "attachDoc": "Documento (PDF, texto, código)", "attachImage": "Imagen (texto leído por OCR)", "editMsg": "Editar este mensaje", "regenMsg": "Regenerar la respuesta (cuenta como un mensaje)", "copyMsg": "Copiar este mensaje", "securityTitle": "Seguridad de la cuenta", "securityDesc": "Verifica tu dirección de correo.", "codeByEmail": "Código recibido por correo", "sendCode": "Enviar el código", "verifyCode": "Verificar el código", "newPassword": "Nueva contraseña", "confirmPassword": "Confirmar contraseña", "savePassword": "Guardar la nueva contraseña", "cancel": "Cancelar", "codePlaceholder": "Código de verificación", "min8": "8 caracteres mínimo", "repeatPassword": "Repite la contraseña", "toggleMenu": "Mostrar u ocultar el menú", "fileTooBig": "Archivo demasiado grande (15 MB máximo).", "fileUnreadable": "No se pudo leer este archivo.", "readingFile": "Leyendo el archivo…", "quotaNotCounted": "Tu mensaje no se descontó de tu cuota.", "accountCreated": "Cuenta creada. Revisa tu correo para confirmar tu dirección e inicia sesión.", "genericError": "Ocurrió un error."}, "it": {"landingTagline": "L'assistente virtuale del progetto Aluetoo, creato da Léo. Fai domande, allega documenti, cerca sul Web — in 7 lingue.", "landingFree": "Gratuito per iniziare. Un piano superiore e le donazioni arriveranno presto per sostenere il progetto.", "perDay": "messaggi / giorno", "backPresentation": "← Torna alla presentazione", "forgotPassword": "Password dimenticata?", "support": "Sostieni Aluetoo", "attachFile": "Allega un file", "attachDoc": "Documento (PDF, testo, codice)", "attachImage": "Immagine (testo letto con OCR)", "editMsg": "Modifica questo messaggio", "regenMsg": "Rigenera la risposta (conta come un messaggio)", "copyMsg": "Copia questo messaggio", "securityTitle": "Sicurezza dell'account", "securityDesc": "Verifica il tuo indirizzo e-mail.", "codeByEmail": "Codice ricevuto via e-mail", "sendCode": "Invia il codice", "verifyCode": "Verifica il codice", "newPassword": "Nuova password", "confirmPassword": "Conferma password", "savePassword": "Salva la nuova password", "cancel": "Annulla", "codePlaceholder": "Codice di verifica", "min8": "Almeno 8 caratteri", "repeatPassword": "Ripeti la password", "toggleMenu": "Mostra o nascondi il menu", "fileTooBig": "File troppo grande (15 MB massimo).", "fileUnreadable": "Impossibile leggere questo file.", "readingFile": "Lettura del file…", "quotaNotCounted": "Il tuo messaggio non è stato scalato dalla quota.", "accountCreated": "Account creato. Controlla la tua e-mail per confermare l'indirizzo, poi accedi.", "genericError": "Si è verificato un errore."}};
+    Object.entries(moreTranslations).forEach(([lang,values])=>{translations[lang]={...translations[lang],...values};});
     function t(key) {
       return translations[currentLang][key] || translations.fr[key] || key;
     }
@@ -1707,6 +1710,13 @@
       document.getElementById("close-bonus-modal").innerText = t("close");
       document.getElementById("submit-bonus-btn").innerText = t("activateBonus");
 
+      document.querySelectorAll("[data-i18n]").forEach(el=>{el.textContent=t(el.dataset.i18n);});
+      document.querySelectorAll("[data-i18n-title]").forEach(el=>{el.title=t(el.dataset.i18nTitle);el.setAttribute("aria-label",t(el.dataset.i18nTitle));});
+      document.querySelectorAll("[data-i18n-placeholder]").forEach(el=>{el.placeholder=t(el.dataset.i18nPlaceholder);});
+      document.querySelectorAll(".alu-landing-model em").forEach(el=>{el.textContent=el.dataset.count+" "+t("perDay");});
+      document.querySelectorAll(".alu-landing-model span").forEach((el,i)=>{el.textContent=t(["modelOxygenDesc","modelArgonDesc","modelCalciteDesc"][i]);});
+      document.getElementById("landing-choice-login").textContent=t("btnLogin");
+      document.getElementById("landing-choice-signup").textContent=t("toggleBtnCreate");
       document.getElementById("settings-btn").title = t("settingsTitle");
       document.getElementById("logout-btn").title = t("logout");
     }
@@ -1990,7 +2000,7 @@
           }
           if (result.error) throw result.error;
           if (!result.data.session) {
-            alert("Compte créé. Vérifiez votre boîte e-mail pour confirmer votre adresse, puis connectez-vous.");
+            alert(t("accountCreated"));
             return;
           }
           authSession = result.data.session;
@@ -2767,7 +2777,7 @@
             } catch (_) {}
           }
         }
-        if (streamError) throw new Error(streamError + " Ton message n'a pas été décompté de ton quota.");
+        if (streamError) throw new Error(streamError + " " + t("quotaNotCounted"));
         statusDiv.remove();
         if (!fullReply.trim()) throw new Error("Réponse IA vide.");
         const assistantMessage = {
@@ -2895,20 +2905,20 @@
       actionBtn.className = "alu-msg-action";
       if (sender === "user") {
         actionBtn.dataset.msgAction = "edit";
-        actionBtn.title = "Modifier ce message";
-        actionBtn.setAttribute("aria-label", "Modifier ce message");
+        actionBtn.title = t("editMsg");
+        actionBtn.setAttribute("aria-label", t("editMsg"));
         actionBtn.innerHTML = '<span class="material-symbols-outlined">edit</span>';
       } else {
         actionBtn.dataset.msgAction = "regenerate";
-        actionBtn.title = "Régénérer la réponse (compte pour un message)";
-        actionBtn.setAttribute("aria-label", "Régénérer la réponse");
+        actionBtn.title = t("regenMsg");
+        actionBtn.setAttribute("aria-label", t("regenMsg"));
         actionBtn.innerHTML = '<span class="material-symbols-outlined">autorenew</span>';
         const copyBtn = document.createElement("button");
         copyBtn.type = "button";
         copyBtn.className = "alu-msg-action";
         copyBtn.dataset.msgAction = "copy";
-        copyBtn.title = "Copier ce message";
-        copyBtn.setAttribute("aria-label", "Copier ce message");
+        copyBtn.title = t("copyMsg");
+        copyBtn.setAttribute("aria-label", t("copyMsg"));
         copyBtn.innerHTML = '<span class="material-symbols-outlined">content_copy</span>';
         actions.appendChild(copyBtn);
       }
