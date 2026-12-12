@@ -1183,7 +1183,8 @@
     #landing-choice-signup { background:#2a2b2d; color:var(--text); border:1px solid rgba(255,255,255,.12); }
     /* Actions sous les messages */
     .alu-msg { flex-wrap:wrap; }
-    .alu-msg-actions { display:flex; gap:6px; width:100%; margin-top:2px; }
+    .alu-msg-actions { display:none; gap:6px; width:100%; margin-top:2px; }
+    .alu-msg.show-actions .alu-msg-actions { display:flex; }
     .alu-msg-action { display:grid; place-items:center; width:30px; height:30px; color:var(--muted-dim); border-radius:999px; border:1px solid rgba(255,255,255,.1); background:rgba(255,255,255,.04); transition:background 140ms ease,color 140ms ease,transform 320ms ease; }
     .alu-msg-action .material-symbols-outlined { font-size:17px; }
     .alu-msg-action:hover { background:rgba(255,255,255,.1); color:var(--text); }
@@ -3517,6 +3518,10 @@
 
     /* Modifier / régénérer */
     document.addEventListener("click", (event) => {
+      if (!event.target.closest("button, a, img")) {
+        const msgEl = event.target.closest(".alu-msg");
+        if (msgEl) msgEl.classList.toggle("show-actions");
+      }
       const btn = event.target.closest("button[data-msg-action]");
       if (!btn || isGenerating) return;
       const wrapper = btn.closest(".alu-msg");
