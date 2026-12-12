@@ -119,10 +119,8 @@
     .alu-sidebar {
       display: flex;
       flex-direction: column;
-      background: #1e1f20;
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-      border-right: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255,255,255,.08); backdrop-filter: blur(14px) saturate(160%); -webkit-backdrop-filter: blur(14px) saturate(160%);
+      border-right: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 0 0 36px 0;
       padding: 12px 8px;
       gap: 6px;
@@ -513,10 +511,11 @@
     .settings-switch input:checked+.settings-switch-track:after{transform:translateX(20px);background:#171819}
     html.glass-mode{--glass-blur:18px;--glass-alpha:.82}
     /* Transparence uniforme sur les principales surfaces de l’interface. */
-    html.glass-mode .alu-sidebar,html.glass-mode .alu-composer,html.glass-mode .alu-model-pill,html.glass-mode .alu-model-menu-bottom,html.glass-mode .settings-card,html.glass-mode .settings-category-tile,html.glass-mode .alu-history-item-container,html.glass-mode .alu-user-block{background:rgba(30,31,32,var(--glass-alpha))!important;border-color:rgba(255,255,255,.13)!important;backdrop-filter:blur(var(--glass-blur)) saturate(165%)!important;-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(165%)!important}
+    html.glass-mode .alu-model-pill,html.glass-mode .alu-model-menu-bottom,html.glass-mode .settings-card,html.glass-mode .settings-category-tile,html.glass-mode .alu-history-item-container,html.glass-mode .alu-user-block{background:rgba(30,31,32,var(--glass-alpha))!important;border-color:rgba(255,255,255,.13)!important;backdrop-filter:blur(var(--glass-blur)) saturate(165%)!important;-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(165%)!important}
     /* Les boutons et l’historique se fondent dans la sidebar, sans pastilles opaques. */
     html.glass-mode .alu-sidebar .alu-nav-item,html.glass-mode .alu-sidebar .alu-new-chat,html.glass-mode .alu-sidebar .alu-history-item-container{background:transparent!important;border-color:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important}
     html.glass-mode .alu-sidebar .alu-nav-item:hover,html.glass-mode .alu-sidebar .alu-new-chat:hover,html.glass-mode .alu-sidebar .alu-history-item-container:hover{background:rgba(255,255,255,.055)!important;border-color:transparent!important}
+    html.glass-mode .alu-sidebar,html.glass-mode .alu-composer{background:rgba(255,255,255,.08)!important;border-color:rgba(255,255,255,.16)!important;backdrop-filter:blur(14px) saturate(160%)!important;-webkit-backdrop-filter:blur(14px) saturate(160%)!important}
     /* Glassmorphism étendu à toute l'interface */
     html.glass-mode .alu-msg-user .alu-msg-body,
     html.glass-mode .alu-msg-action,
@@ -921,10 +920,10 @@
     }
     .alu-composer {
       pointer-events: auto !important;
-      background: #1e1f20 !important;
-      backdrop-filter: none !important;
-      -webkit-backdrop-filter: none !important;
-      border: 1px solid rgba(255, 255, 255, 0.12) !important;
+      background: rgba(255,255,255,.08) !important;
+      backdrop-filter: blur(14px) saturate(160%) !important;
+      -webkit-backdrop-filter: blur(14px) saturate(160%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.16) !important;
       box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45) !important;
       border-radius: 30px !important;
       padding: 8px !important;
